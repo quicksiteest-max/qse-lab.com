@@ -1,4 +1,9 @@
 import { copy } from './site-pages-copy.mjs';
+import { businessStartCopy } from './business-start-copy.mjs';
+import { businessStartPath, enhanceBusinessStartHome, renderBusinessStart } from './business-start.mjs';
+
+const businessStartStyles = '<link rel="stylesheet" href="/assets/business-start.css">';
+export const siteHeaderAssets = '<link rel="stylesheet" href="/assets/site-pages.css"><script src="/assets/site-pages.js" defer></script>';
 
 export const servicePaths = {
   wordpress: '/services/wordpress-development',
@@ -28,36 +33,41 @@ export const pageMetadata = Object.fromEntries(Object.entries(landingPages).map(
     }
   ]))
 ]));
+pageMetadata[businessStartPath] = Object.fromEntries(Object.entries(businessStartCopy).map(([lang, ui]) => [
+  lang, { title: ui.metaTitle + ' — QSE Business Start | QSE Lab', description: ui.metaDescription }
+]));
 
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const brand = '<a class="qse-brand" href="/"><span aria-hidden="true"></span>QSE Lab</a>';
 const link = (href, label, className = '') => `<a${className ? ` class="${className}"` : ''} href="${escape(href)}">${escape(label)}</a>`;
 const formDemo = (lang, from) => `/demos/digital-agency/${lang === 'ru' ? 'ru/' : ''}?from=${from}&lang=${lang}`;
-const quizDemo = lang => '/demos/ai-business-audit/' + (lang === 'ru' ? '' : '?lang=' + lang);
+const quizDemo = lang => '/demos/ai-business-audit/?lang=' + lang;
 const contacts = project => '/contact' + (project ? '?project=' + project : '');
 
-function siteHeader(route, lang) {
+export const languagePath = (route, lang) => lang === 'ru' ? '/ru' + route : lang === 'x-default' ? route : route + '?lang=' + lang;
+
+export function siteHeader(route, lang) {
   const ui = copy[lang];
-  const navLink = (href, label, className = '') =>
-    `<a class="qse-nav-link ${className}" href="${href}"${href === route ? ' aria-current="page"' : ''}>${escape(label)}</a>`;
-  return `<header class="qse-site-header">
-    ${brand}
+  const navLink = (href, label) =>
+    `<a class="qse-nav-link" href="${languagePath(href, lang)}"${href === route ? ' aria-current="page"' : ''}>${escape(label)}</a>`;
+  return `<div class="qse-header"><header class="qse-site-header">
+    <a class="qse-brand" href="${languagePath('/', lang)}"><span aria-hidden="true"></span>QSE Lab</a>
     <nav class="qse-site-nav" aria-label="${ui.nav}">
       ${navLink('/', ui.home)}
       <details class="qse-site-services">
-        <summary${route.startsWith('/services') ? ' class="qse-nav-section-active"' : ''}>${ui.services} <span aria-hidden="true"></span></summary>
+        <summary class="qse-nav-link"${route === '/services' || route.startsWith('/services/') ? ' aria-current="true"' : ''}>${ui.services} <span aria-hidden="true"></span></summary>
         <div class="qse-service-menu">
           ${navLink('/services', ui.allServices)}
           ${Object.entries(servicePaths).map(([key, href]) => navLink(href, ui[key].title)).join('')}
         </div>
       </details>
+      ${navLink(businessStartPath, 'Business Start')}
       ${navLink('/portfolio', ui.portfolio)}
-      ${navLink('/contact', ui.contact, 'qse-nav-contact')}
+      ${navLink('/contact', ui.contact)}
     </nav>
     <div class="language-switcher" role="group" aria-label="${ui.language}">
-      ${['ru', 'et', 'en'].map(code => `<a data-language="${code}" href="${route}${code === 'ru' ? '' : '?lang=' + code}" hreflang="${code}" lang="${code}">${code.toUpperCase()}</a>`).join('')}
+      ${['en', 'et', 'ru'].map(code => `<a data-language="${code}" href="${route === '/thank-you' ? route + '?lang=' + code : languagePath(route, code)}" hreflang="${code}" lang="${code}"${code === lang ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`).join('')}
     </div>
-  </header>`;
+  </header></div>`;
 }
 
 const media = '/assets/project-media/';
@@ -152,10 +162,11 @@ function portfolioPage(lang) {
 export function renderSitePage(route, lang, { form, footer, extras }) {
   const ui = copy[lang];
   const key = landingPages[route];
+  const isBusinessStart = route === businessStartPath;
   const isService = Object.hasOwn(servicePaths, key);
   const title = isService ? ui[key].title : ui[key];
   const intro = isService ? ui[key].intro : ui[key === 'contact' ? 'contactsIntro' : key + 'Intro'];
-  const body = isService ? servicePage(key, lang)
+  const body = isBusinessStart ? renderBusinessStart(lang) : isService ? servicePage(key, lang)
     : key === 'services' ? servicesPage(ui, extras)
     : key === 'portfolio' ? portfolioPage(lang) : form;
   return `<!doctype html><html lang="${lang}"><head>
@@ -163,15 +174,18 @@ export function renderSitePage(route, lang, { form, footer, extras }) {
     <meta name="theme-color" content="#020617">
     <meta property="og:image" content="https://qse-lab.com/assets/qse-lab-social-1200x630.jpg">
     <link rel="icon" href="/assets/favicon.svg"><link rel="canonical">
-    <link rel="stylesheet" href="/assets/site-pages.css"><script src="/assets/site-pages.js" defer></script>
+    ${siteHeaderAssets}
+    ${isBusinessStart ? `${businessStartStyles}<script src="/assets/business-start.js" defer></script>
+      <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+      <meta name="twitter:image" content="https://qse-lab.com/assets/qse-lab-social-1200x630.jpg">` : ''}
     <title></title>
   </head><body class="qse-subpage">
     ${siteHeader(route, lang)}
-    <main class="qse-page qse-accent-${key}${key === 'contact' ? ' qse-contact-page' : ''}">
-      <div class="qse-page-heading">
+    <main class="${isBusinessStart ? 'qse-start-page' : 'qse-page qse-accent-' + key}${key === 'contact' ? ' qse-contact-page' : ''}">
+      ${isBusinessStart ? '' : `<div class="qse-page-heading">
         ${isService ? link('/services', '‹ ' + ui.allServices, 'qse-back') : ''}
         <h1>${escape(title)}</h1><p>${escape(intro)}</p>
-      </div>
+      </div>`}
       ${body}
     </main>
     ${footer}
@@ -182,8 +196,8 @@ export function enhanceHome(document, lang) {
   const ui = copy[lang];
   const header = document.querySelector('header[data-site-header]');
   header.outerHTML = siteHeader('/', lang);
-  document.querySelector('head').insertAdjacentHTML('beforeend',
-    '<link rel="stylesheet" href="/assets/site-pages.css"><script src="/assets/site-pages.js" defer></script>');
+  document.querySelector('head').insertAdjacentHTML('beforeend', siteHeaderAssets + businessStartStyles);
   document.querySelector('#services-title').insertAdjacentHTML('afterend',
     `<div class="qse-home-page-link">${link('/services', ui.allServices, 'qse-page-button')}</div>`);
+  enhanceBusinessStartHome(document, lang);
 }

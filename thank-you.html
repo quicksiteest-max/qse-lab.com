@@ -1,15 +1,16 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Заявка успешно отправлена в QUICKSITE EST.">
+  <meta name="description" content="Your request has been sent to QUICKSITE EST.">
   <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="googlebot" content="noindex, nofollow, noarchive">
   <meta name="theme-color" content="#020617">
   <link rel="canonical" href="https://qse-lab.com/thank-you">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <title>Заявка отправлена — QUICKSITE EST</title>
+  <title>Request sent — QUICKSITE EST</title>
+  <script src="/assets/site-language.js"></script>
   <style>
     :root {
       color-scheme: dark;
@@ -23,9 +24,8 @@
     body {
       min-height: 100vh;
       margin: 0;
-      display: grid;
-      place-items: center;
-      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       background:
         radial-gradient(circle at 18% 20%, rgba(139, 92, 246, 0.16), transparent 32rem),
         radial-gradient(circle at 82% 76%, rgba(34, 211, 238, 0.12), transparent 30rem),
@@ -46,6 +46,7 @@
     main {
       position: relative;
       width: min(92vw, 720px);
+      margin: auto;
       padding: clamp(2rem, 7vw, 4.5rem);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 32px;
@@ -53,38 +54,6 @@
       box-shadow: 0 32px 120px rgba(0,0,0,.48), 0 0 60px rgba(34,211,238,.06);
       text-align: center;
       backdrop-filter: blur(20px);
-    }
-
-    .languages {
-      position: absolute;
-      top: 1.25rem;
-      right: 1.25rem;
-      display: flex;
-      gap: .25rem;
-      padding: .25rem;
-      border: 1px solid rgba(255,255,255,.08);
-      border-radius: 999px;
-      background: rgba(2,6,23,.55);
-    }
-
-    .languages button {
-      min-width: 2.45rem;
-      padding: .45rem .6rem;
-      border: 0;
-      border-radius: 999px;
-      background: transparent;
-      color: #94a3b8;
-      font: inherit;
-      font-size: .72rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: .2s ease;
-    }
-
-    .languages button[aria-pressed="true"] {
-      background: #a5f3fc;
-      color: #0f172a;
-      box-shadow: 0 0 22px rgba(165,243,252,.22);
     }
 
     .mark {
@@ -126,7 +95,7 @@
       line-height: 1.75;
     }
 
-    a {
+    main a {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -142,7 +111,7 @@
       transition: .22s ease;
     }
 
-    a:hover, a:focus-visible {
+    main a:hover, main a:focus-visible {
       border-color: rgba(165,243,252,.62);
       background: #a5f3fc;
       color: #0f172a;
@@ -153,22 +122,17 @@
 
     @media (max-width: 520px) {
       main { padding-top: 5.75rem; border-radius: 24px; }
-      .languages { top: 1rem; right: 1rem; }
     }
   </style>
 </head>
 <body>
+  <header data-site-header></header>
   <main>
-    <div class="languages" role="group" aria-label="Language">
-      <button type="button" data-lang="ru" aria-pressed="true">RU</button>
-      <button type="button" data-lang="et" aria-pressed="false">ET</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-    </div>
     <div class="mark" aria-hidden="true">✓</div>
-    <div class="eyebrow" data-i18n="eyebrow">Заявка принята</div>
-    <h1 data-i18n="title">Спасибо за ваше обращение</h1>
-    <p data-i18n="text">Мы получили вашу заявку и свяжемся с вами в ближайшее время, чтобы обсудить проект.</p>
-    <a href="/contact" data-i18n="back">Вернуться на сайт</a>
+    <div class="eyebrow" data-i18n="eyebrow">Request received</div>
+    <h1 data-i18n="title">Thank you for reaching out</h1>
+    <p data-i18n="text">We’ve received your request and will contact you shortly to discuss your project.</p>
+    <a href="/contact?lang=en" data-i18n="back">Return to the website</a>
   </main>
 
   <script>
@@ -197,24 +161,15 @@
         }
       };
 
-      const applyLanguage = language => {
-        const selected = copy[language] ? language : "ru";
-        document.documentElement.lang = selected;
-        document.title = copy[selected].pageTitle;
-        document.querySelectorAll("[data-i18n]").forEach(element => {
-          element.textContent = copy[selected][element.dataset.i18n];
-        });
-        document.querySelectorAll("[data-lang]").forEach(button => {
-          button.setAttribute("aria-pressed", String(button.dataset.lang === selected));
-        });
-        document.querySelector('[data-i18n="back"]').href = "/contact" + (selected === "ru" ? "" : "?lang=" + selected);
-        try { localStorage.setItem("quicksite-language", selected); } catch (error) {}
-      };
-
-      let initialLanguage = "ru";
-      try { initialLanguage = localStorage.getItem("quicksite-language") || "ru"; } catch (error) {}
-      applyLanguage(initialLanguage);
-      document.querySelectorAll("[data-lang]").forEach(button => button.addEventListener("click", () => applyLanguage(button.dataset.lang)));
+      const selected = window.qseLanguage.initial;
+      const localizedHeader = document.querySelector(`template[data-site-header-language="${selected}"]`);
+      if (localizedHeader) document.querySelector('.qse-header').replaceWith(localizedHeader.content.cloneNode(true));
+      document.documentElement.lang = selected;
+      document.title = copy[selected].pageTitle;
+      document.querySelectorAll("[data-i18n]").forEach(element => {
+        element.textContent = copy[selected][element.dataset.i18n];
+      });
+      document.querySelector('[data-i18n="back"]').href = window.qseLanguage.path("/contact", selected);
     })();
   </script>
 </body>

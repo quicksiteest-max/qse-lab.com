@@ -15,7 +15,7 @@
       et: from === 'wordpress' ? 'Tagasi WordPressi teenuse juurde' : 'Tagasi QSE Labi portfooliosse'
     };
     document.querySelectorAll('[data-qse-demo-return]').forEach(link => {
-      link.href = returnPath + (lang === 'ru' ? '' : '?lang=' + lang);
+      link.href = lang === 'ru' ? '/ru' + returnPath : returnPath + '?lang=' + lang;
       link.textContent = returnLabel[lang];
     });
     document.querySelectorAll('a[href]:not([data-qse-demo-return])').forEach(link => {

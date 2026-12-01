@@ -1,7 +1,7 @@
 /* Shared by the browser and the static HTML build. Only verified company details. */
 globalThis.qseSeo = {
   origin: 'https://qse-lab.com',
-  languages: ['ru', 'et', 'en'],
+  languages: ['en', 'et', 'ru'],
   pages: {
     '/': {
       ru: { title: 'Создание сайтов в Эстонии — QSE Lab', description: 'QSE Lab: разработка сайтов для малого бизнеса в Эстонии. Лендинги и сайты компаний от €350, адаптация для телефона, базовое SEO и запуск. Обсудим вашу задачу.' },

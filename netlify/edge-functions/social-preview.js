@@ -8,13 +8,19 @@ export default async (request, context) => {
     url.hostname = 'qse-lab.com'; url.protocol = 'https:';
     return Response.redirect(url, 301);
   }
-  const route = url.pathname === '/index.html' ? '/' : url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  const russianPath = /^\/ru(?:\/|$)/.test(url.pathname);
+  const path = russianPath ? url.pathname.slice(3) || '/' : url.pathname;
+  const bareRoute = path === '/index.html' ? '/' : path.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+  const route = Object.hasOwn(pages, bareRoute) ? bareRoute : bareRoute.replace(/\/index$/, '') + '/';
   if (!Object.hasOwn(pages, route)) return context.next();
-  if (url.pathname !== route) { url.pathname = route; return Response.redirect(url, 301); }
   const requested = url.searchParams.get('lang');
-  const language = ['ru', 'et', 'en'].includes(requested) ? requested : 'ru';
-  if (requested === 'ru' || (requested !== null && !['et', 'en'].includes(requested))) {
-    url.searchParams.delete('lang'); return Response.redirect(url, 301);
+  const recognized = Object.hasOwn(pages[route], requested);
+  const language = recognized ? requested : russianPath ? 'ru' : 'en';
+  const pathname = language === 'ru' ? '/ru' + route : route;
+  if (url.pathname !== pathname || requested !== null && (!recognized || language === 'ru')) {
+    url.pathname = pathname;
+    if (!recognized || language === 'ru') url.searchParams.delete('lang');
+    return Response.redirect(url, 301);
   }
   return new Response(request.method === 'HEAD' ? null : pages[route][language], {
     status: 200,
@@ -22,4 +28,4 @@ export default async (request, context) => {
   });
 };
 
-export const config = { path: ['/', '/index.html', '/beauty', '/beauty/', '/beauty.html', '/clinic-demo', '/clinic-demo/', '/clinic-demo.html', '/consultant-demo', '/consultant-demo/', '/consultant-demo.html', '/terms', '/terms/', '/terms.html', '/warranty', '/warranty/', '/warranty.html', '/services', '/services.html', '/services/*', '/portfolio', '/portfolio/', '/portfolio.html', '/contact', '/contact/', '/contact.html'] };
+export const config = { path: ['/', '/index.html', '/beauty', '/beauty/', '/beauty.html', '/clinic-demo', '/clinic-demo/', '/clinic-demo.html', '/consultant-demo', '/consultant-demo/', '/consultant-demo.html', '/terms', '/terms/', '/terms.html', '/warranty', '/warranty/', '/warranty.html', '/services', '/services.html', '/services/*', '/portfolio', '/portfolio/', '/portfolio.html', '/contact', '/contact/', '/contact.html', '/business-start', '/business-start.html', '/business-start/', '/business-start/index.html', '/ru', '/ru/*'] };

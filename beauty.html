@@ -335,27 +335,8 @@
       const seoTitleMeta = document.querySelectorAll('[data-seo-title]');
       const seoDescriptionMeta = document.querySelectorAll('[data-seo-description]');
       const seoLocaleMeta = document.querySelector('[data-seo-locale]');
-      const seoCanonical = document.querySelector('link[rel="canonical"]');
-      const seoOgUrl = document.querySelector('meta[property="og:url"]');
-      const seoCanonicalBase = seoCanonical?.href;
       const seoLocales = { ru: 'ru_RU', et: 'et_EE', en: 'en_US' };
       const languageButtons = document.querySelectorAll('[data-lang]');
-
-      function syncSeoUrl(language) {
-        if (seoCanonical && seoCanonicalBase) {
-          const canonicalUrl = new URL(seoCanonicalBase);
-          canonicalUrl.search = '';
-          if (language !== 'ru') canonicalUrl.searchParams.set('lang', language);
-          seoCanonical.href = canonicalUrl.href;
-          if (seoOgUrl) seoOgUrl.content = canonicalUrl.href;
-        }
-        try {
-          const browserUrl = new URL(window.location.href);
-          if (language === 'ru') browserUrl.searchParams.delete('lang');
-          else browserUrl.searchParams.set('lang', language);
-          history.replaceState(history.state, '', browserUrl.href);
-        } catch (_) {}
-      }
 
       function applyLanguage(language, animate = true) {
         const dictionary = translations[language] || translations.ru;
@@ -367,23 +348,18 @@
           seoTitleMeta.forEach(meta => { meta.content = dictionary.pageTitle; });
           seoDescriptionMeta.forEach(meta => { meta.content = dictionary.pageDescription; });
           if (seoLocaleMeta) seoLocaleMeta.content = seoLocales[language];
-          syncSeoUrl(language);
           document.querySelectorAll('[data-i18n]').forEach(element => { element.textContent = dictionary[element.dataset.i18n]; });
           document.querySelectorAll('[data-i18n-html]').forEach(element => { element.innerHTML = dictionary[element.dataset.i18nHtml]; });
           document.querySelectorAll('[data-i18n-placeholder]').forEach(element => { element.placeholder = dictionary[element.dataset.i18nPlaceholder]; });
           document.querySelectorAll('[data-i18n-aria]').forEach(element => { element.setAttribute('aria-label', dictionary[element.dataset.i18nAria]); });
           document.querySelectorAll('[data-i18n-alt]').forEach(element => { element.alt = dictionary[element.dataset.i18nAlt]; });
           languageButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === language)));
-          try { localStorage.setItem('beauty-language', language); } catch (_) {}
           requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.remove('language-changing')));
         }, animate ? 100 : 0);
       }
 
 
-      let savedLanguage = null;
-      try { savedLanguage = localStorage.getItem('beauty-language'); } catch (_) {}
-      const urlLanguage = new URLSearchParams(window.location.search).get('lang');
-      applyLanguage(translations[urlLanguage] ? urlLanguage : 'ru', false);
+      applyLanguage(document.documentElement.lang, false);
     })();
   </script>
 </body>

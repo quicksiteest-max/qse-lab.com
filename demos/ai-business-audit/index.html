@@ -1,11 +1,12 @@
 <!doctype html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, follow">
   <meta name="theme-color" content="#020617">
-  <title>ИИ-аудит бизнеса — QSE Lab</title>
+  <title>AI Business Audit — QSE Lab</title>
+  <script src="/assets/site-language.js"></script>
   <link rel="icon" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/assets/demo-navigation.css">
   <style>
@@ -28,17 +29,16 @@
 </head>
 <body>
   <header class="qse-demo-navigation">
-    <a id="quiz-back" class="qse-demo-return" href="/services/quizzes-calculators">← Вернуться к услугам</a>
+    <a id="quiz-back" class="qse-demo-return" href="/services/quizzes-calculators?lang=en">← Back to services</a>
   </header>
-  <iframe id="quiz" title="ИИ-аудит бизнеса" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <iframe id="quiz" title="AI Business Audit" allow="clipboard-write" referrerpolicy="strict-origin-when-cross-origin"></iframe>
   <script>
     const translations = {
       ru: { title: 'ИИ-аудит бизнеса', back: '← Вернуться к услугам' },
       en: { title: 'AI Business Audit', back: '← Back to services' },
       et: { title: 'AI äriaudit', back: '← Tagasi teenuste juurde' }
     };
-    const requested = new URLSearchParams(location.search).get('lang');
-    const lang = Object.hasOwn(translations, requested) ? requested : 'ru';
+    const lang = window.qseLanguage.initial;
     const copy = translations[lang];
     const back = document.getElementById('quiz-back');
     const quiz = document.getElementById('quiz');
@@ -46,7 +46,7 @@
     document.documentElement.lang = lang;
     document.title = copy.title + ' — QSE Lab';
     back.textContent = copy.back;
-    if (lang !== 'ru') back.href = '/services/quizzes-calculators?lang=' + lang;
+    back.href = window.qseLanguage.path('/services/quizzes-calculators', lang);
     quiz.title = copy.title;
     quiz.src = 'https://subtle-pothos-f050bf.netlify.app/?lang=' + lang;
   </script>

@@ -174,27 +174,8 @@
       const seoTitleMeta = document.querySelectorAll('[data-seo-title]');
       const seoDescriptionMeta = document.querySelectorAll('[data-seo-description]');
       const seoLocaleMeta = document.querySelector('[data-seo-locale]');
-      const seoCanonical = document.querySelector('link[rel="canonical"]');
-      const seoOgUrl = document.querySelector('meta[property="og:url"]');
-      const seoCanonicalBase = seoCanonical?.href;
       const seoLocales = { ru: 'ru_RU', et: 'et_EE', en: 'en_US' };
-      let currentLanguage = 'ru';
-
-      function syncSeoUrl(language) {
-        if (seoCanonical && seoCanonicalBase) {
-          const canonicalUrl = new URL(seoCanonicalBase);
-          canonicalUrl.search = '';
-          if (language !== 'ru') canonicalUrl.searchParams.set('lang', language);
-          seoCanonical.href = canonicalUrl.href;
-          if (seoOgUrl) seoOgUrl.content = canonicalUrl.href;
-        }
-        try {
-          const browserUrl = new URL(window.location.href);
-          if (language === 'ru') browserUrl.searchParams.delete('lang');
-          else browserUrl.searchParams.set('lang', language);
-          history.replaceState(history.state, '', browserUrl.href);
-        } catch (_) {}
-      }
+      let currentLanguage = document.documentElement.lang;
 
       dateInput.type = 'text';
       dateInput.inputMode = 'numeric';
@@ -211,7 +192,6 @@
           seoTitleMeta.forEach(meta => { meta.content = pageMeta[language].title; });
           seoDescriptionMeta.forEach(meta => { meta.content = pageMeta[language].description; });
           if (seoLocaleMeta) seoLocaleMeta.content = seoLocales[language];
-          syncSeoUrl(language);
           document.querySelectorAll('[data-i18n]').forEach(element => {
             const value = translations[language][element.dataset.i18n];
             if (value !== undefined) element.textContent = value;
@@ -249,8 +229,7 @@
         formStatus.classList.remove('hidden');
         form.reset();
       });
-      const urlLanguage = new URLSearchParams(window.location.search).get('lang');
-      applyLanguage(translations[urlLanguage] ? urlLanguage : 'ru', false);
+      applyLanguage(currentLanguage, false);
     })();
   </script>
 </body>

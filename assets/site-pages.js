@@ -29,6 +29,4 @@ if (projectForm) {
       link.href = target.href;
     });
   }
-
-  try { localStorage.setItem('quicksite-language', document.documentElement.lang); } catch { /* Storage may be disabled. */ }
 }

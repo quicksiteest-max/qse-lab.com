@@ -2,6 +2,7 @@ import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
 import edge from './netlify/edge-functions/social-preview.js';
+import { businessStartPlans, businessStartProjectType } from './business-start.mjs';
 
 const root = path.join(process.cwd(), 'dist');
 const routes = { '/': 'index.html', '/beauty':'beauty.html', '/clinic-demo':'clinic-demo.html', '/consultant-demo':'consultant-demo.html', '/terms': 'terms.html', '/warranty': 'warranty.html', '/thank-you': 'thank-you.html' };
@@ -32,9 +33,38 @@ function serveFile(file, req, res) {
   if (req.method === 'HEAD') res.end();
   else fs.createReadStream(file).pipe(res);
 }
+
+// Exercise the real submission path locally without calling Netlify or storing contact details.
+async function previewBusinessStartSubmission(req, res) {
+  if (!req.headers['content-type']?.startsWith('application/x-www-form-urlencoded')) {
+    res.writeHead(415).end();
+    return;
+  }
+  const chunks = [];
+  let size = 0;
+  for await (const chunk of req) {
+    size += chunk.length;
+    if (size <= 32_768) chunks.push(chunk);
+  }
+  if (size > 32_768) {
+    res.writeHead(413).end();
+    return;
+  }
+  const fields = new URLSearchParams(Buffer.concat(chunks).toString('utf8'));
+  const plan = businessStartPlans.find(candidate => businessStartProjectType(candidate) === fields.get('project_type'));
+  const valid = fields.get('form-name') === 'project-request' && plan && !fields.get('bot-field') &&
+    fields.get('name')?.trim() && /^[^\s@]+@[^\s@]+$/.test(fields.get('email') ?? '') && fields.get('budget');
+  res.writeHead(valid ? 204 : 422, { 'Cache-Control': 'no-store' }).end();
+}
+
 export const server = http.createServer(async (req, res) => {
-  if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); res.end('Local preview only'); return; }
   const pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname);
+  if (req.method === 'POST' && pathname === '/thank-you') {
+    try { await previewBusinessStartSubmission(req, res); }
+    catch { if (!res.headersSent) res.writeHead(400).end(); }
+    return;
+  }
+  if (req.method !== 'GET' && req.method !== 'HEAD') { res.writeHead(405); res.end('Local preview only'); return; }
   const request = new Request(new URL(req.url, `http://127.0.0.1:${port}`), {method:req.method});
   const response = await edge(request, {next:()=>null});
   if(response) {

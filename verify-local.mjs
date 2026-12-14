@@ -10,7 +10,7 @@ new Function(inline[0].slice(8, -9));
 
 const context = { window: {} };
 vm.runInNewContext(read('site-copy.js'), context);
-vm.runInNewContext(read('legal-content.js'), context);
+const { documents } = await import('./legal-content.js');
 const translations = context.window.qseContent.home;
 for (const [source, languages] of Object.entries(translations)) {
   for (const language of ['ru', 'en', 'et']) assert.ok(languages[language], `missing ${language}: ${source}`);
@@ -37,15 +37,10 @@ for (const value of ['starter', 'business', 'premium', 'ai-solutions']) {
   assert.equal((form.match(new RegExp(`<option value="${value}">`, 'g')) ?? []).length, 2);
 }
 
-for (const kind of ['terms', 'warranty']) {
-  const file = `${kind}.html`;
-  const html = read(file);
-  const count = kind === 'terms' ? 11 : 3;
-  assert.equal((html.match(/<section id="section-/g) ?? []).length, count, `${kind} static Russian content`);
-  for (const language of ['ru', 'en', 'et']) {
-    assert.equal(context.window.qseLegal[kind][language].sections.length, count, `${kind} ${language} sections`);
+for (const [kind,count] of Object.entries({legal:3,terms:6,payment:4,privacy:5})) {
+  for (const language of ['ru','en','et']) {
+    assert.equal(documents[kind][language].sections.length, count);
   }
-  assert.ok(html.includes('legal-content.js') && html.includes('legal-page.js'));
 }
 
 for (const file of ['index.html', 'terms.html', 'warranty.html']) {
@@ -57,5 +52,4 @@ for (const file of ['index.html', 'terms.html', 'warranty.html']) {
   }
 }
 assert.ok(home.includes('assets/qse-lab-social-1200x630.jpg'), 'social preview retained');
-assert.ok(!/href="[^"]*privacy/i.test(home), 'no active link to unapproved privacy policy');
-console.log(`Local checks passed: 3 plans, ${Object.keys(translations).length} translated new strings, RU/EN/ET terms and warranty, form fields, internal links, social preview metadata.`);
+console.log(`Local checks passed: 3 plans, ${Object.keys(translations).length} translated new strings, RU/EN/ET legal centre, form fields, internal links, social preview metadata.`);

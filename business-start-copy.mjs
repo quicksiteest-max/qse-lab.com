@@ -33,7 +33,7 @@ export const businessStartCopy = {
       'Минимальный обязательный период подписки — 12 месяцев',
       'Оплата ежемесячная',
       'Договор заключается до первой оплаты',
-      'При досрочном отказе клиента предусматривается компенсация оставшейся стоимости подписки согласно договору',
+      'При досрочном прекращении возможна компенсация согласно договору и применимому законодательству',
       'Регистрация и продление домена оплачиваются отдельно',
       'Платные сторонние сервисы и дополнительные AI-ресурсы оплачиваются отдельно по согласованию'
     ],
@@ -102,7 +102,7 @@ export const businessStartCopy = {
       'The minimum subscription term is 12 months',
       'Payments are monthly',
       'The agreement is signed before the first payment',
-      'If the client cancels early, compensation for the remaining subscription cost is due as set out in the agreement',
+      'Compensation may be payable on early termination in accordance with the contract and applicable law',
       'Domain registration and renewal are billed separately',
       'Paid third-party services and additional AI resources are billed separately as agreed'
     ],
@@ -171,7 +171,7 @@ export const businessStartCopy = {
       'Minimaalne kohustuslik tellimisperiood on 12 kuud',
       'Tasumine toimub kord kuus',
       'Leping sõlmitakse enne esimest makset',
-      'Kui klient lõpetab tellimuse enne tähtaega, hüvitatakse ülejäänud tellimuse maksumus vastavalt lepingule',
+      'Lepingu ennetähtaegsel lõpetamisel võib tekkida hüvitise maksmise kohustus vastavalt lepingule ja kohaldatavatele õigusaktidele',
       'Domeeni registreerimise ja pikendamise eest tasutakse eraldi',
       'Tasuliste kolmandate osapoolte teenuste ja täiendavate AI-ressursside eest tasutakse eraldi vastavalt kokkuleppele'
     ],

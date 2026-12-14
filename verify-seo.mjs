@@ -42,7 +42,7 @@ for(const [route,versions] of Object.entries(pages))for(const lang of langs){
  assert.equal(Boolean(primaryNav),!d.querySelector('.qse-demo-navigation'),`${canonical}: shared QSE Lab header`);
  if(primaryNav){
    const active=[...primaryNav.querySelectorAll(':scope > a[aria-current], :scope > details > summary[aria-current]')];
-   const legal=['/terms','/warranty'].includes(route);
+   const legal=['/terms','/payment','/privacy','/legal'].includes(route);
    assert.equal(active.length,legal?0:1,`${canonical}: active primary menu item`);
    if(route.startsWith('/services')) assert.equal(active[0].tagName,'SUMMARY');
    else if(!legal) assert.equal(active[0].href,localeUrl(route,lang));

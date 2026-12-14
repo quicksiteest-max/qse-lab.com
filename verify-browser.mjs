@@ -53,7 +53,7 @@ for(const width of interactionsOnly?[390]:[360,768,1440]){
        return {active:element.hasAttribute('aria-current'),height:element.getBoundingClientRect().height,radius:style.borderRadius,border:style.borderWidth,background:style.backgroundColor};
      }));
      const active=items.find(item=>item.active);
-     assert.equal(items.filter(item=>item.active).length,['/terms','/warranty'].includes(route)?0:1);
+     assert.equal(items.filter(item=>item.active).length,['/terms','/payment','/privacy','/legal'].includes(route)?0:1);
      assert.equal(new Set(items.map(item=>JSON.stringify([item.height,item.radius,item.border]))).size,1,`${route} ${lang}: consistent menu buttons`);
      if(active)assert.notEqual(active.background,items.find(item=>!item.active).background);
    }
@@ -165,7 +165,8 @@ for(const width of interactionsOnly?[390]:[360,768,1440]){
      await page.locator(`.language-switcher a[data-language="${nextLanguage}"]`).click();
      assert.equal(page.url(),base+route+'?lang='+nextLanguage);
      assert.equal(await page.locator('html').getAttribute('lang'),nextLanguage);
-     await page.locator('footer a[href^="/business-start/"]').click();
+     assert.equal(await page.locator('footer a[href*="/business-start/"]').count(),0);
+     await page.locator('.qse-site-nav a[href*="/business-start/"]').click();
      assert.equal(page.url(),base+route+'?lang='+nextLanguage);
    }else if(route==='/services'){
      assert.ok(await page.locator('.qse-extras').isVisible());

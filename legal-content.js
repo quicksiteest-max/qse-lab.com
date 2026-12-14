@@ -1,85 +1,331 @@
-/* Public information only. The Russian terms follow the owner-approved wording. */
-window.qseLegal = {
-  terms: {
-    ru: {
-      title: 'Условия сотрудничества QSE Lab',
-      intro: ['Мы хотим, чтобы работа над вашим сайтом была приятной и понятной для обеих сторон. Поэтому заранее договариваемся о важных деталях: объёме работы, стоимости, сроках и порядке согласования.'],
-      sections: [
-        ['1. Начало работы', 'Перед началом проекта мы обсуждаем вашу задачу, выбираем подходящий тариф и согласовываем техническое задание.', 'В нём фиксируются структура сайта, количество страниц, языковые версии, необходимые функции, сроки и итоговая стоимость.'],
-        ['2. Оплата', 'Обычно мы работаем по предоплате 50%. Оставшиеся 50% оплачиваются перед окончательной передачей готового проекта и доступов.', 'Иной порядок оплаты возможен по индивидуальному соглашению.'],
-        ['3. Дизайн и правки', 'В Starter и Business включены 2 круга правок, в Premium - 3.', 'Один круг правок означает один согласованный список замечаний и корректировок в пределах утверждённого технического задания.', 'Перед основной реализацией мы согласовываем дизайн-концепцию проекта.', 'После её письменного утверждения существенная смена дизайна, изменение концепции или переработка уже согласованной структуры считается дополнительной работой и оплачивается отдельно.', 'Мелкие исправления в рамках согласованного проекта входят в предусмотренные тарифом круги правок.'],
-        ['4. Дополнительные услуги', 'Отдельно рассчитываются новые страницы, функции, дополнительные языковые версии, переводы, создание нового контента и любые работы, не предусмотренные первоначальным заданием.', 'До начала таких работ мы согласовываем их стоимость и возможное изменение сроков.'],
-        ['5. Что такое техническая гарантия?', 'В течение 14 календарных дней после согласованного запуска или передачи сайта мы бесплатно устраняем технические ошибки, возникшие по нашей вине.', 'Например, если перестала работать настроенная нами форма или элемент сайта неправильно отображается из-за ошибки разработки, мы исправим это.', '**Техническая гарантия не является бесплатным обслуживанием сайта.**', 'Она не включает изменение дизайна, добавление нового контента, новых функций, изменение структуры или устранение неисправностей, вызванных действиями заказчика либо независимыми сбоями сторонних сервисов.', 'После завершения проекта текущее обслуживание можно заказать отдельно.', 'Эта дополнительная гарантия не ограничивает права заказчика, предусмотренные применимым законодательством.'],
-        ['6. Сроки и обратная связь', 'Сроки разработки согласовываются до начала проекта и отсчитываются с момента выполнения согласованных условий начала работ, включая получение необходимых материалов.', 'Если предоставление материалов или согласование этапов задерживается более чем на 5 рабочих дней, срок выполнения проекта соответственно переносится.', 'Рабочее время для переписки: понедельник - пятница, с 10:00 до 19:00 по времени Эстонии, кроме государственных праздников.'],
-        ['7. Материалы и сторонние расходы', 'Заказчик предоставляет необходимые материалы и подтверждает право на их использование.', 'Стоимость домена, платного хостинга, лицензий и сторонних сервисов не входит в тариф, если иное не согласовано отдельно.'],
-        ['8. Передача проекта и права', 'Порядок передачи готового сайта и согласованных прав на результат определяется индивидуальным соглашением.', 'Полный расчёт производится до передачи финальных доступов и материалов, если стороны не договорились иначе.'],
-        ['9. Портфолио и конфиденциальность', 'Мы можем показывать созданные проекты в своём портфолио и социальных сетях в соответствии с согласованными условиями.', 'Если проект должен оставаться конфиденциальным, это обсуждается до начала работ и оформляется отдельным соглашением.'],
-        ['10. Прекращение сотрудничества и оплата выполненных работ', 'Мы понимаем, что обстоятельства могут меняться и заказчик иногда вынужден отказаться от проекта.', 'Если после заключения соглашения и начала выполнения работ заказчик принимает решение прекратить сотрудничество, стороны производят расчёт за фактически оказанные услуги и выполненные этапы проекта в соответствии с согласованной стоимостью и применимым законодательством.', 'К таким работам могут относиться подготовка технического задания, анализ проекта, разработка структуры сайта, создание дизайн-концепции, программирование и другие согласованные работы.', 'Стоимость выполненных работ определяется на основании заранее согласованных условий, фактического объёма и результатов работы.', 'Если внесённая предоплата превышает сумму, подлежащую оплате за выполненные работы, разница возвращается заказчику в установленном законом порядке.', 'При этом обязательные права потребителей, включая предусмотренное законом право отказа от дистанционного договора, сохраняются.', '**Наш принцип прост: заказчик оплачивает фактически выполненную работу в случаях и порядке, предусмотренных договором и законом, а мы обеспечиваем прозрачный и справедливый расчёт.**'],
-        ['11. Подтверждение заказа и права сторон', 'Перед началом работ заказчик получает индивидуальное предложение с условиями, стоимостью и порядком оплаты.', 'Отмена заказа, расчёты за выполненные работы, рассмотрение претензий и права потребителей регулируются индивидуальным соглашением и применимым законодательством Эстонии.', 'Никакое положение этих условий не ограничивает обязательные права потребителей.']
-      ],
-      ending: '**Наша главная договорённость проста:** мы выполняем согласованную работу качественно и внимательно, а все новые пожелания обсуждаем открыто и заранее.'
+export const company = {
+  "company": "QSELab Digital OÜ",
+  "code": "17657632",
+  "address": "Pähklimäe tn 9-20, 20608 Narva, Ida-Virumaa, ",
+  "email": "quicksite.est@gmail.com",
+  "phone": "+372 5877 7687",
+  "site": "https://qse-lab.com"
+};
+
+export const documents = {
+  "legal": {
+    "ru": {
+      "title": "Юридическая информация",
+      "subtitle": "Единая страница реквизитов и контактов",
+      "intro": "QSE Lab - коммерческий бренд эстонской компании {company}. Мы предоставляем услуги разработки сайтов, веб-приложений, дизайна, интеграции AI и автоматизации бизнес-процессов.",
+      "sections": [
+        [
+          "Реквизиты компании",
+          "{company}|Регистрационный код: {code}|Регистр: Эстонский коммерческий регистр (Äriregister)|Юридический адрес: {address}Эстония|Email: {email}|Телефон: {phone}|Сайт: {site}"
+        ],
+        [
+          "Документы сайта",
+          "Условия сотрудничества · Условия оплаты и прекращения договора · Политика конфиденциальности. Особенности подписки QSE Business Start приведены в условиях оплаты. Цифровые продукты на apps.qse-lab.com регулируются документами QSE Apps."
+        ],
+        [
+          "Стандартная форма заявления об отказе",
+          "При наличии законного права на отказ потребитель может использовать эту форму или направить другое однозначное заявление компании по указанным выше реквизитам. Указывать причину не требуется.",
+          "Настоящим уведомляю об отказе от договора о предоставлении следующей услуги: ____________________|Дата заключения договора: ____________________|Имя потребителя: ____________________|Адрес потребителя: ____________________|Email / номер договора (при наличии): ____________________|Дата: ____________________|Подпись (только для заявления на бумаге): ____________________"
+        ]
+      ]
     },
-    en: {
-      title: 'Terms of cooperation QSE Lab',
-      intro: ['We want the work on your website to be pleasant and clear for both sides. That is why we agree on the important details in advance: the scope of work, price, timing and approval process.'],
-      sections: [
-        ['1. Getting started', 'Before a project begins, we discuss your needs, choose a suitable package and agree on a project brief.', 'The brief records the site structure, number of pages, language versions, required features, schedule and final price.'],
-        ['2. Payment', 'We normally work with a 50% advance payment. The remaining 50% is paid before the final handover of the completed project and access details.', 'A different payment schedule may be agreed individually.'],
-        ['3. Design and revisions', 'Starter and Business include 2 rounds of revisions; Premium includes 3.', 'One round means one agreed list of comments and changes within the approved project brief.', 'We agree on the project’s design concept before the main implementation.', 'After it has been approved in writing, a substantial redesign, change of concept or reworking of an already approved structure is additional work and is charged separately.', 'Minor corrections within the agreed project are covered by the revision rounds included in the package.'],
-        ['4. Additional services', 'New pages, features, additional language versions, translations, new content and any work outside the original brief are priced separately.', 'We agree on their price and any resulting change to the schedule before that work begins.'],
-        ['5. What is the technical warranty?', 'For 14 calendar days after the agreed launch or handover of the website, we correct technical errors caused by our work at no charge.', 'For example, if a form we configured stops working or a site element displays incorrectly because of a development error, we will fix it.', '**The technical warranty is not free website maintenance.**', 'It does not cover design changes, new content or features, changes to the structure, or faults caused by the client’s actions or independent failures of third-party services.', 'Ongoing maintenance can be ordered separately after the project ends.', 'This additional warranty does not limit the client’s rights under applicable law.'],
-        ['6. Timing and communication', 'Development dates are agreed before the project starts and are counted from the time the agreed conditions for starting work have been met, including receipt of the necessary materials.', 'If provision of materials or approval of stages is delayed by more than 5 working days, the project deadline moves accordingly.', 'Hours for correspondence: Monday to Friday, 10:00–19:00 Estonia time, excluding public holidays.'],
-        ['7. Materials and third-party costs', 'The client provides the necessary materials and confirms that they have the right to use them.', 'Domain, paid hosting, licence and third-party service costs are not included in a package unless otherwise agreed.'],
-        ['8. Handover and rights', 'The handover of the finished website and the agreed rights to the result are defined in an individual agreement.', 'Full payment is made before final access details and materials are handed over, unless the parties agree otherwise.'],
-        ['9. Portfolio and confidentiality', 'We may show completed projects in our portfolio and on social media under the agreed terms.', 'If a project must remain confidential, we discuss this before work begins and record it in a separate agreement.'],
-        ['10. Ending cooperation and payment for completed work', 'We understand that circumstances can change and that a client may sometimes need to cancel a project.', 'If the client decides to end cooperation after the agreement has been concluded and work has begun, the parties settle payment for services actually provided and project stages completed, in line with the agreed pricing and applicable law.', 'Such work may include preparing the brief, project analysis, site structure, a design concept, programming and other agreed work.', 'The value of completed work is determined from the terms agreed in advance, the actual scope and the results of the work.', 'If the advance payment exceeds the amount payable for completed work, the difference is refunded in accordance with the law.', 'Mandatory consumer rights, including any statutory right to withdraw from a distance contract, remain in force.', '**Our principle is simple: the client pays for work actually completed in the cases and manner provided by the agreement and law, and we ensure a transparent and fair settlement.**'],
-        ['11. Order confirmation and parties’ rights', 'Before work begins, the client receives an individual offer setting out the terms, price and payment arrangements.', 'Order cancellation, payment for completed work, handling of complaints and consumer rights are governed by the individual agreement and applicable Estonian law.', 'Nothing in these terms limits mandatory consumer rights.']
-      ],
-      ending: '**Our main agreement is simple:** we carry out the agreed work with care and quality, and discuss all new requests openly and in advance.'
+    "en": {
+      "title": "Legal Information",
+      "subtitle": "Company details and contact information",
+      "intro": "QSE Lab is the trading name of {company}, an Estonian company. We provide website and web application development, design, AI integration and business process automation services.",
+      "sections": [
+        [
+          "Company details",
+          "{company}|Registry code: {code}|Register: Estonian Commercial Register (Äriregister)|Registered address: {address}Estonia|Email: {email}|Phone: {phone}|Website: {site}"
+        ],
+        [
+          "Website documents",
+          "Terms of Cooperation · Payment and Termination Terms · Privacy Policy. The payment terms set out the specific conditions of the QSE Business Start subscription. Digital products on apps.qse-lab.com are governed by the QSE Apps documents."
+        ],
+        [
+          "Model withdrawal form",
+          "Where a statutory right of withdrawal applies, the consumer may use this form or send another unequivocal statement to the Company using the contact details above. No reason is required.",
+          "I hereby give notice that I withdraw from my contract for the provision of the following service: ____________________|Date the contract was concluded: ____________________|Consumer’s name: ____________________|Consumer’s address: ____________________|Email / contract number (if available): ____________________|Date: ____________________|Signature (only if this form is submitted on paper): ____________________"
+        ]
+      ]
     },
-    et: {
-      title: 'QSE Labi koostöötingimused',
-      intro: ['Soovime, et teie veebilehe loomine oleks mõlemale poolele meeldiv ja arusaadav. Seepärast lepime olulistes üksikasjades varakult kokku: töömahus, hinnas, tähtaegades ja kooskõlastamise korras.'],
-      sections: [
-        ['1. Töö alustamine', 'Enne projekti algust arutame teie ülesannet, valime sobiva paketi ja kooskõlastame lähteülesande.', 'Selles fikseerime veebilehe ülesehituse, lehekülgede arvu, keeleversioonid, vajalikud funktsioonid, tähtajad ja lõpliku hinna.'],
-        ['2. Tasumine', 'Tavaliselt töötame 50% ettemaksuga. Ülejäänud 50% tasutakse enne valmis projekti ja ligipääsude lõplikku üleandmist.', 'Teistsugune maksegraafik on võimalik individuaalsel kokkuleppel.'],
-        ['3. Disain ja parandused', 'Starter ja Business sisaldavad 2 parandusringi, Premium 3.', 'Üks parandusring tähendab üht kooskõlastatud märkuste ja paranduste loetelu kinnitatud lähteülesande piires.', 'Enne põhilist teostust kooskõlastame projekti disainikontseptsiooni.', 'Pärast selle kirjalikku kinnitamist loetakse disaini oluline muutmine, kontseptsiooni vahetamine või juba kinnitatud struktuuri ümbertöötamine lisatööks ja selle eest tasutakse eraldi.', 'Väikesed parandused kokkulepitud projekti piires kuuluvad paketis ette nähtud parandusringidesse.'],
-        ['4. Lisateenused', 'Uued leheküljed, funktsioonid, täiendavad keeleversioonid, tõlked, uue sisu loomine ning kõik algses lähteülesandes nimetamata tööd hinnastatakse eraldi.', 'Enne nende tööde alustamist lepime kokku hinna ja võimaliku tähtaja muutuse.'],
-        ['5. Mis on tehniline garantii?', '14 kalendripäeva jooksul pärast kokkulepitud veebilehe käivitamist või üleandmist parandame tasuta meie süül tekkinud tehnilised vead.', 'Näiteks kui meie seadistatud vorm lakkab töötamast või veebilehe element kuvatakse arendusvea tõttu valesti, parandame selle.', '**Tehniline garantii ei ole veebilehe tasuta hooldus.**', 'See ei hõlma disaini muutmist, uue sisu või funktsioonide lisamist, struktuuri muutmist ega kliendi tegevusest või kolmandate teenuste sõltumatutest tõrgetest põhjustatud vigade kõrvaldamist.', 'Pärast projekti lõppu saab jooksva hoolduse eraldi tellida.', 'See täiendav garantii ei piira kliendi kohaldatavast seadusest tulenevaid õigusi.'],
-        ['6. Tähtajad ja suhtlus', 'Arenduse tähtajad lepitakse kokku enne projekti algust ning neid arvestatakse hetkest, mil kokkulepitud töö alustamise tingimused on täidetud, sealhulgas vajalikud materjalid on saadud.', 'Kui materjalide esitamine või etappide kooskõlastamine viibib rohkem kui 5 tööpäeva, nihkub projekti tähtaeg vastavalt.', 'Kirjavahetuse tööaeg: esmaspäevast reedeni kell 10.00–19.00 Eesti aja järgi, välja arvatud riigipühadel.'],
-        ['7. Materjalid ja kolmandate osapoolte kulud', 'Klient esitab vajalikud materjalid ja kinnitab, et tal on õigus neid kasutada.', 'Domeeni, tasulise majutuse, litsentside ja kolmandate teenuste hind ei kuulu paketti, kui pole eraldi kokku lepitud teisiti.'],
-        ['8. Projekti üleandmine ja õigused', 'Valmis veebilehe ning tulemusega seotud kokkulepitud õiguste üleandmise kord määratakse individuaalses kokkuleppes.', 'Täielik tasumine toimub enne lõplike ligipääsude ja materjalide üleandmist, kui pooled pole kokku leppinud teisiti.'],
-        ['9. Portfoolio ja konfidentsiaalsus', 'Võime loodud projekte näidata oma portfoolios ja sotsiaalmeedias vastavalt kokkulepitud tingimustele.', 'Kui projekt peab jääma konfidentsiaalseks, arutame seda enne töö algust ja vormistame eraldi kokkuleppe.'],
-        ['10. Koostöö lõpetamine ja tehtud töö eest tasumine', 'Mõistame, et asjaolud võivad muutuda ja klient võib mõnikord olla sunnitud projektist loobuma.', 'Kui klient otsustab pärast kokkuleppe sõlmimist ja töö algust koostöö lõpetada, arveldavad pooled tegelikult osutatud teenuste ja tehtud projektietappide eest vastavalt kokkulepitud hinnale ja kohaldatavale seadusele.', 'Sellised tööd võivad olla lähteülesande koostamine, projekti analüüs, veebilehe struktuuri ja disainikontseptsiooni loomine, programmeerimine ning muud kokkulepitud tööd.', 'Tehtud töö hind määratakse eelnevalt kokkulepitud tingimuste, tegeliku töömahu ja töötulemuste alusel.', 'Kui tasutud ettemaks ületab tehtud töö eest maksmisele kuuluva summa, tagastatakse vahe seaduses sätestatud korras.', 'Seejuures säilivad tarbija kohustuslikud õigused, sealhulgas seadusest tulenev kauglepingust taganemise õigus.', '**Meie põhimõte on lihtne: klient tasub tegelikult tehtud töö eest lepingus ja seaduses ette nähtud juhtudel ning korras, meie aga tagame läbipaistva ja õiglase arvelduse.**'],
-        ['11. Tellimuse kinnitamine ja poolte õigused', 'Enne töö algust saab klient individuaalse pakkumise tingimuste, hinna ja maksekorraga.', 'Tellimuse tühistamist, tehtud töö eest arveldamist, kaebuste lahendamist ja tarbija õigusi reguleerivad individuaalne kokkulepe ning kohaldatav Eesti õigus.', 'Ükski nende tingimuste säte ei piira tarbija kohustuslikke õigusi.']
-      ],
-      ending: '**Meie peamine kokkulepe on lihtne:** teeme kokkulepitud töö kvaliteetselt ja hoolikalt ning arutame kõik uued soovid avatult ja eelnevalt läbi.'
+    "et": {
+      "title": "Õigusteave",
+      "subtitle": "Ettevõtte andmed ja kontaktid",
+      "intro": "QSE Lab on Eesti ettevõtte {company} kaubamärk. Pakume veebilehtede ja veebirakenduste arendust, disaini, tehisintellekti integreerimist ja äriprotsesside automatiseerimist.",
+      "sections": [
+        [
+          "Ettevõtte andmed",
+          "{company}|Registrikood: {code}|Register: Eesti äriregister|Juriidiline aadress: {address}Eesti|E-post: {email}|Telefon: {phone}|Veebileht: {site}"
+        ],
+        [
+          "Veebilehe dokumendid",
+          "Koostöötingimused · Maksetingimused ja lepingu lõpetamine · Privaatsuspoliitika. QSE Business Starti tellimuse eritingimused on esitatud maksetingimustes. Digitooteid veebilehel apps.qse-lab.com reguleerivad QSE Appsi dokumendid."
+        ],
+        [
+          "Taganemisavalduse tüüpvorm",
+          "Seadusest tuleneva taganemisõiguse korral võib tarbija kasutada seda vormi või saata ettevõttele eespool toodud kontaktandmetel muu ühemõttelise avalduse. Põhjust ei ole vaja märkida.",
+          "Teatan käesolevaga, et taganen järgmise teenuse osutamise lepingust: ____________________|Lepingu sõlmimise kuupäev: ____________________|Tarbija nimi: ____________________|Tarbija aadress: ____________________|E-post / lepingu number (olemasolu korral): ____________________|Kuupäev: ____________________|Allkiri (ainult paberkandjal esitatava avalduse korral): ____________________"
+        ]
+      ]
     }
   },
-  warranty: {
-    ru: {
-      title: 'Техническая гарантия', intro: ['После согласованного запуска или передачи сайта действует 14 дней технической гарантии. Если ошибка возникла по нашей вине при разработке, мы исправим её бесплатно.'],
-      sections: [
-        ['Что входит', 'Мы исправляем технические ошибки нашей реализации в течение 14 календарных дней после согласованного запуска или передачи сайта.', '**Пример:** после запуска форма заявки перестала работать из-за ошибки нашей реализации. Мы восстановим её работу бесплатно.'],
-        ['Что не входит', 'Техническая гарантия не означает бесплатного обслуживания сайта. Добавление функций и нового контента, изменение дизайна или структуры оплачиваются отдельно.', 'Независимые сбои сторонних сервисов и проблемы, вызванные действиями заказчика, также не входят в эту дополнительную гарантию.', '**Пример:** вы решили заменить дизайн, добавить новый раздел или подключить дополнительный сервис. Мы обсудим объём и стоимость этой работы заранее.'],
-        ['После окончания срока', 'Дальнейшее техническое обслуживание можно заказать отдельно. Эта дополнительная техническая гарантия не ограничивает ваши права, предусмотренные применимым законодательством.']
-      ], ending: 'Подробные правила работы описаны в условиях сотрудничества.'
+  "terms": {
+    "ru": {
+      "title": "Условия сотрудничества",
+      "subtitle": "Общие правила для услуг QSE Lab",
+      "intro": "",
+      "sections": [
+        [
+          "1. Начало работы",
+          "Поставщик услуг - {company} (далее - Компания). Контакты и полные реквизиты приведены в разделе «Юридическая информация». Заявка через сайт является запросом на консультацию или предложение и сама по себе не создаёт обязанности оплатить услугу. До начала проекта согласовываем объём работ, функции, языки, сроки, стоимость, порядок оплаты и передачи результата. Индивидуальное соглашение уточняет общие условия в пределах, допускаемых законом."
+        ],
+        [
+          "2. Дизайн, правки и дополнительные работы",
+          "В пакетах Starter и Business предусмотрены два круга правок, в Premium - три. Один круг - согласованный список изменений в пределах задания. Концепцию утверждаем до основной реализации. Существенная переработка утверждённого дизайна, новые страницы, функции, языки, переводы и контент вне задания оплачиваются отдельно после согласования цены и сроков."
+        ],
+        [
+          "3. Сроки и материалы",
+          "Сроки отсчитываются после выполнения согласованных условий начала работ, включая получение материалов. При задержке материалов или согласований более чем на пять рабочих дней сроки соответственно переносятся. Переписка: понедельник - пятница, 10:00-19:00 по времени Эстонии, кроме государственных праздников. Клиент подтверждает право использовать предоставленные материалы."
+        ],
+        [
+          "4. Передача результата и права",
+          "Порядок передачи сайта, исходных материалов, доступов и прав на результат определяется договором. Права на сторонние компоненты регулируются их лицензиями. Компания может показывать проекты в портфолио только в соответствии с согласованными условиями. Конфиденциальность проекта и обработку данных клиентов заказчика согласовываем отдельно, включая договор обработки данных при необходимости."
+        ],
+        [
+          "5. Техническая гарантия и обслуживание",
+          "В течение 14 календарных дней после согласованного запуска или передачи сайта бесплатно исправляем технические ошибки нашей реализации. Дополнительная гарантия не включает новые функции, изменение дизайна и контента, обслуживание или независимые сбои сторонних сервисов и ошибки клиента. Дальнейшее обслуживание можно заказать отдельно. Гарантия не ограничивает обязательные права клиента, в том числе законные требования при несоответствии услуги договору."
+        ],
+        [
+          "6. Использование сайта и ответственность",
+          "Материалы сайта используются с соблюдением прав правообладателей. Запрещены незаконное использование и вмешательство в работу сайта. Компания отвечает за услуги согласно договору и законодательству. Результаты SEO, автоматизации и AI зависят от конкретного проекта; конкретные гарантии результата действуют только в согласованном объёме. Применяется право Эстонии без ограничения обязательной защиты потребителя по праву страны его обычного проживания."
+        ]
+      ]
     },
-    en: {
-      title: 'Technical warranty', intro: ['A 14-day technical warranty starts after the agreed launch or handover of the website. If a development error was our fault, we will fix it at no charge.'],
-      sections: [
-        ['What is covered', 'We correct technical errors in our implementation for 14 calendar days after the agreed launch or handover of the website.', '**Example:** after launch, the enquiry form stops working because of an error in our implementation. We will restore it at no charge.'],
-        ['What is not covered', 'The technical warranty is not free website maintenance. New features or content, design changes and structural changes are charged separately.', 'Independent failures of third-party services and problems caused by the client’s actions are also outside this additional warranty.', '**Example:** you decide to replace the design, add a section or connect another service. We will discuss the scope and cost in advance.'],
-        ['After the warranty period', 'Ongoing technical maintenance can be ordered separately. This additional technical warranty does not limit your rights under applicable law.']
-      ], ending: 'Full details are in the terms of cooperation.'
+    "en": {
+      "title": "Terms of Cooperation",
+      "subtitle": "General terms for QSE Lab services",
+      "intro": "",
+      "sections": [
+        [
+          "1. Getting started",
+          "The service provider is {company} (the “Company”). Contact information and full company details are available under Legal Information. Submitting an enquiry through the website is a request for a consultation or a quote and does not in itself create an obligation to pay for a service. Before the project starts, we agree on the scope of work, features, languages, deadlines, price, payment arrangements and handover procedure. The individual agreement specifies the general terms in more detail to the extent permitted by law."
+        ],
+        [
+          "2. Design, revisions and additional work",
+          "Starter and Business include two rounds of revisions and Premium includes three. One round consists of one agreed list of changes within the scope of the brief. We agree on the concept before the main implementation phase. Substantial changes to an approved design, new pages, features, languages, translations and content outside the brief are charged separately once the price and deadlines have been agreed."
+        ],
+        [
+          "3. Deadlines and materials",
+          "Time limits start to run once the agreed conditions for starting work have been met, including receipt of the materials. If materials or approvals are delayed by more than five working days, deadlines are extended accordingly. Correspondence hours are Monday to Friday, 10:00–19:00 Estonian time, excluding public holidays. The client confirms that they have the right to use the materials provided."
+        ],
+        [
+          "4. Handover and rights",
+          "The contract determines how the website, source materials, access credentials and rights to the work are transferred. Rights to third-party components are governed by their respective licences. The Company may display projects in its portfolio only in accordance with the agreed terms. Project confidentiality and the processing of the client’s customers’ data are agreed separately, including a data processing agreement where necessary."
+        ],
+        [
+          "5. Technical warranty and maintenance",
+          "For 14 calendar days after the agreed launch or handover of the website, we correct technical errors in our implementation free of charge. This additional warranty does not cover new features, design or content changes, maintenance, independent failures of third-party services or client errors. Ongoing maintenance can be ordered separately. The warranty does not limit the client’s mandatory rights, including statutory claims if the service does not conform to the contract."
+        ],
+        [
+          "6. Website use and liability",
+          "Website materials must be used in accordance with the rights of their respective rights holders. Unlawful use of the website and interference with its operation are prohibited. The Company is liable for its services in accordance with the contract and applicable law. SEO, automation and AI results depend on the specific project. Any guarantees of particular results apply only to the extent agreed. Estonian law applies without prejudice to the mandatory protection afforded to consumers by the law of their country of habitual residence."
+        ]
+      ]
     },
-    et: {
-      title: 'Tehniline garantii', intro: ['Pärast kokkulepitud veebilehe käivitamist või üleandmist kehtib 14-päevane tehniline garantii. Kui arendusviga tekkis meie süül, parandame selle tasuta.'],
-      sections: [
-        ['Mis kuulub garantii alla', 'Parandame meie teostusest tulenevad tehnilised vead 14 kalendripäeva jooksul pärast kokkulepitud veebilehe käivitamist või üleandmist.', '**Näide:** pärast käivitamist lakkab päringuvorm töötamast meie teostusvea tõttu. Taastame selle töö tasuta.'],
-        ['Mis ei kuulu garantii alla', 'Tehniline garantii ei tähenda veebilehe tasuta hooldust. Uued funktsioonid või sisu ning disaini ja struktuuri muutmine on eraldi tasulised.', 'Selle täiendava garantii alla ei kuulu ka kolmandate teenuste sõltumatud tõrked ega kliendi tegevusest põhjustatud probleemid.', '**Näide:** soovite disaini välja vahetada, lisada uue jaotise või ühendada täiendava teenuse. Arutame töömahu ja hinna enne kokku.'],
-        ['Pärast garantiiaega', 'Edasist tehnilist hooldust saab eraldi tellida. See täiendav tehniline garantii ei piira teie kohaldatavast seadusest tulenevaid õigusi.']
-      ], ending: 'Täpsemad töötingimused leiate koostöötingimustest.'
+    "et": {
+      "title": "Koostöötingimused",
+      "subtitle": "QSE Labi teenuste üldtingimused",
+      "intro": "",
+      "sections": [
+        [
+          "1. Töö alustamine",
+          "Teenuse osutaja on {company} (edaspidi ettevõte). Kontaktandmed ja ettevõtte täielikud andmed on jaotises „Õigusteave“. Veebilehe kaudu esitatud päring on soov saada konsultatsiooni või pakkumist ega tekita iseenesest kohustust teenuse eest tasuda. Enne projekti alustamist lepime kokku tööde mahu, funktsioonid, keeled, tähtajad, hinna, maksekorra ja tulemuse üleandmise korra. Individuaalne kokkulepe täpsustab üldtingimusi seadusega lubatud ulatuses."
+        ],
+        [
+          "2. Disain, parandused ja lisatööd",
+          "Paketid Starter ja Business sisaldavad kahte parandusringi ning pakett Premium kolme. Üks parandusring hõlmab üht lähteülesande piiresse jäävat kokkulepitud muudatuste loetelu. Kontseptsiooni kinnitame enne põhitööde alustamist. Kinnitatud disaini oluline ümbertöötamine ning lähteülesandest välja jäävad uued lehed, funktsioonid, keeled, tõlked ja sisu on eraldi tasu eest pärast hinna ja tähtaegade kokkuleppimist."
+        ],
+        [
+          "3. Tähtajad ja materjalid",
+          "Tähtajad hakkavad kulgema pärast kokkulepitud töö alustamise tingimuste täitmist, sealhulgas materjalide kättesaamist. Kui materjalide esitamine või kooskõlastamine viibib üle viie tööpäeva, pikenevad tähtajad vastavalt. Kirjavahetust peame esmaspäevast reedeni kell 10.00–19.00 Eesti aja järgi, välja arvatud riigipühadel. Klient kinnitab, et tal on õigus esitatud materjale kasutada."
+        ],
+        [
+          "4. Tulemuse üleandmine ja õigused",
+          "Veebilehe, lähtematerjalide, juurdepääsuandmete ja töö tulemusega seotud õiguste üleandmise kord määratakse lepingus. Kolmandate isikute komponentidega seotud õigusi reguleerivad nende litsentsid. Ettevõte võib projekte oma portfoolios näidata ainult kokkulepitud tingimustel. Projekti konfidentsiaalsuses ja tellija klientide andmete töötlemises lepime kokku eraldi ning vajaduse korral sõlmime andmetöötluslepingu."
+        ],
+        [
+          "5. Tehniline garantii ja hooldus",
+          "Parandame tasuta meie teostuses esinevad tehnilised vead 14 kalendripäeva jooksul pärast veebilehe kokkulepitud käivitamist või üleandmist. Lisagarantii ei hõlma uusi funktsioone, disaini ja sisu muutmist, hooldust, meist sõltumatuid tõrkeid kolmandate isikute teenustes ega kliendi vigu. Edasist hooldust saab tellida eraldi. Garantii ei piira kliendi õigusi, millest ei saa seaduse järgi kõrvale kalduda, sealhulgas seadusest tulenevaid nõudeid teenuse lepingutingimustele mittevastavuse korral."
+        ],
+        [
+          "6. Veebilehe kasutamine ja vastutus",
+          "Veebilehe materjalide kasutamisel tuleb järgida õiguste omajate õigusi. Veebilehe ebaseaduslik kasutamine ja selle töösse sekkumine on keelatud. Ettevõte vastutab teenuste eest lepingu ja õigusaktide kohaselt. Otsingumootoritele optimeerimise (SEO), automatiseerimise ja tehisintellekti kasutamise tulemused sõltuvad konkreetsest projektist. Konkreetseid tulemusi tagame ainult kokkulepitud ulatuses. Kohaldatakse Eesti õigust, piiramata tarbija hariliku viibimiskoha riigi õiguse kohustuslike sätetega tagatud kaitset."
+        ]
+      ]
+    }
+  },
+  "payment": {
+    "ru": {
+      "title": "Условия оплаты и прекращения договора",
+      "subtitle": "Разовые проекты и подписка Business Start",
+      "intro": "",
+      "sections": [
+        [
+          "1. Разовые проекты",
+          "Обычно оплата производится в два этапа: 50% предоплаты и 50% до окончательной передачи проекта и доступов, если не согласовано иначе. Цена, применимые налоги, сроки и дополнительные расходы согласовываются до заключения договора. Домен, платный хостинг, лицензии и сторонние услуги оплачиваются отдельно, если не входят в выбранное предложение. Дополнительные работы выполняются после согласования."
+        ],
+        [
+          "2. QSE Business Start",
+          "Сайты по подписке от 29 € в месяц. Первоначальная стоимость разработки - 0 €, предварительный макет бесплатный. Разработка, хостинг и поддержка включены согласно выбранному пакету. Регистрация и продление домена оплачиваются отдельно. Минимальный обязательный период - 12 месяцев, оплата ежемесячная. Договор заключается до первой оплаты, после согласования дизайна.",
+          "Объём услуг, общая стоимость обязательного периода, условия смены тарифа, досрочного прекращения, дальнейшего продления и судьба сайта после окончания подписки определяются договором. При досрочном прекращении возможна компенсация согласно договору и применимому законодательству. Обязательные права потребителя сохраняются."
+        ],
+        [
+          "3. Отказ от договора и возврат",
+          "При прекращении индивидуального проекта расчёт производится за фактически оказанные услуги и выполненные этапы в соответствии с договором и законом. Излишек предоплаты возвращается. Потребитель вправе отказаться от дистанционного договора в течение 14 календарных дней после заключения, если законом не предусмотрено иное. При начале услуги до окончания срока отказа по явной просьбе надлежащим образом проинформированного потребителя может удерживаться пропорциональная стоимость фактически оказанной услуги, когда это допускается законом. При полном оказании услуги право отказа прекращается только при соблюдении предусмотренных законом условий.",
+          "Для законного отказа направьте однозначное заявление компании по контактам из раздела «Юридическая информация» либо воспользуйтесь предусмотренной законом функцией отказа, если договор заключён через онлайн-интерфейс. При законном отказе деньги возвращаются не позднее 14 дней после получения заявления, тем же способом оплаты, если не согласовано иное, без отдельной комиссии за возврат. После истечения законного срока право на возврат определяется договором и законодательством."
+        ],
+        [
+          "4. Претензии и споры",
+          "По вопросам качества, оплаты или исполнения договора обращайтесь в Компанию. На письменные претензии потребителей отвечаем в течение 15 дней. При несоответствии услуги договору действуют предусмотренные законом средства защиты. Если спор не разрешён, потребитель может обратиться в Комиссию по потребительским спорам при TTJA (ttja.ee), компетентный суд или Европейский потребительский центр при трансграничном споре в ЕС."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Payment and Termination Terms",
+      "subtitle": "One-off projects and the Business Start subscription",
+      "intro": "",
+      "sections": [
+        [
+          "1. One-off projects",
+          "Unless otherwise agreed, payment is normally made in two instalments, with 50% payable in advance and 50% before final handover of the project and access credentials. The price, applicable taxes, deadlines and additional costs are agreed before the contract is concluded. The domain, paid hosting, licences and third-party services are charged separately unless included in the selected offer. Additional work is carried out by prior agreement."
+        ],
+        [
+          "2. QSE Business Start",
+          "Website subscriptions start at €29 per month. The initial development cost is €0 and the preliminary mock-up is free. Development, hosting and support are included in accordance with the selected plan. Domain registration and renewal are charged separately. The minimum commitment is 12 months, with monthly payments. The contract is concluded after design approval and before the first payment.",
+          "The contract determines the scope of services, the total cost for the minimum commitment period, the terms for changing plans, early termination and subsequent renewal, and what happens to the website when the subscription ends. Compensation may be payable on early termination in accordance with the contract and applicable law. Mandatory consumer rights remain unaffected."
+        ],
+        [
+          "3. Withdrawal and refunds",
+          "If an individual project is terminated, the amount due is calculated on the basis of services actually provided and stages completed, in accordance with the contract and the law. Any excess advance payment is refunded. Unless the law provides otherwise, a consumer may withdraw from a distance contract within 14 calendar days of its conclusion. If the service begins before the withdrawal period expires at the express request of a duly informed consumer, a proportionate amount for the service actually provided may be withheld where permitted by law. Once the service has been fully performed, the right of withdrawal is lost only if the statutory conditions have been met.",
+          "To exercise your statutory right of withdrawal, send an unequivocal statement to the Company using the contact details under Legal Information or use the statutory withdrawal function if the contract was concluded via an online interface. In the event of statutory withdrawal, we refund payments within 14 days of receiving the statement, using the same payment method unless otherwise agreed, without charging a separate refund fee. After the statutory withdrawal period expires, entitlement to a refund is determined by the contract and the law."
+        ],
+        [
+          "4. Complaints and disputes",
+          "Contact the Company about quality, payment or performance of the contract. We respond to written consumer complaints within 15 days. Statutory remedies apply if the service does not conform to the contract. If a dispute remains unresolved, the consumer may contact the Consumer Disputes Committee at the Estonian Consumer Protection and Technical Regulatory Authority (TTJA, ttja.ee), a court of competent jurisdiction or, for cross-border disputes within the EU, the European Consumer Centre."
+        ]
+      ]
+    },
+    "et": {
+      "title": "Maksetingimused ja lepingu lõpetamine",
+      "subtitle": "Ühekordsed projektid ja Business Starti tellimus",
+      "intro": "",
+      "sections": [
+        [
+          "1. Ühekordsed projektid",
+          "Kui ei ole kokku lepitud teisiti, tasutakse tavaliselt kahes osas, 50% ettemaksuna ja 50% enne projekti ja juurdepääsuandmete lõplikku üleandmist. Hind, kohaldatavad maksud, tähtajad ja lisakulud lepitakse kokku enne lepingu sõlmimist. Domeeni, tasulise veebimajutuse, litsentside ja kolmandate isikute teenuste eest tasutakse eraldi, kui need ei sisaldu valitud pakkumises. Lisatöid tehakse eelneval kokkuleppel."
+        ],
+        [
+          "2. QSE Business Start",
+          "Veebilehe tellimus maksab alates 29 € kuus. Esialgne arendustasu on 0 € ja esialgne kavand on tasuta. Arendus, veebimajutus ja tugi sisalduvad hinnas vastavalt valitud paketile. Domeeni registreerimise ja pikendamise eest tasutakse eraldi. Minimaalne kohustuslik periood on 12 kuud, tasumine toimub kord kuus. Leping sõlmitakse pärast disaini kinnitamist ja enne esimest makset.",
+          "Lepingus määratakse teenuste maht, kohustusliku perioodi kogumaksumus, paketi vahetamise, lepingu ennetähtaegse lõpetamise ja edasise pikendamise tingimused ning see, mis saab veebilehest pärast tellimuse lõppu. Lepingu ennetähtaegsel lõpetamisel võib tekkida hüvitise maksmise kohustus vastavalt lepingule ja kohaldatavatele õigusaktidele. Tarbija imperatiivsetest õigusnormidest tulenevad õigused säilivad."
+        ],
+        [
+          "3. Lepingust taganemine ja raha tagastamine",
+          "Individuaalse projekti lõpetamisel arveldatakse tegelikult osutatud teenuste ja lõpetatud tööetappide eest lepingu ja seaduse kohaselt. Enammakstud ettemaks tagastatakse. Tarbijal on õigus sidevahendi abil sõlmitud lepingust taganeda 14 kalendripäeva jooksul pärast lepingu sõlmimist, kui seaduses ei ole sätestatud teisiti. Kui teenuse osutamist alustatakse enne taganemistähtaja möödumist nõuetekohaselt teavitatud tarbija sõnaselgel taotlusel, võib seadusega lubatud juhtudel kinni pidada tegelikult osutatud teenusega proportsionaalse summa. Teenuse täieliku osutamise korral lõpeb taganemisõigus üksnes seaduses sätestatud tingimuste täitmisel.",
+          "Seadusest tuleneva taganemisõiguse kasutamiseks saatke ettevõttele ühemõtteline avaldus jaotises „Õigusteave“ toodud kontaktandmetel või kasutage seaduses ette nähtud taganemisfunktsiooni, kui leping sõlmiti veebipõhise kasutajaliidese kaudu. Seadusest tuleneva taganemisõiguse kasutamisel tagastame raha hiljemalt 14 päeva jooksul avalduse kättesaamisest sama makseviisiga, kui ei ole kokku lepitud teisiti, ega võta tagastamise eest eraldi tasu. Pärast seadusest tuleneva taganemistähtaja möödumist sõltub õigus raha tagastamisele lepingust ja õigusaktidest."
+        ],
+        [
+          "4. Kaebused ja vaidlused",
+          "Kvaliteeti, tasumist või lepingu täitmist puudutavates küsimustes pöörduge ettevõtte poole. Tarbijate kirjalikele kaebustele vastame 15 päeva jooksul. Kui teenus ei vasta lepingutingimustele, saab kasutada seaduses sätestatud õiguskaitsevahendeid. Kui vaidlus jääb lahendamata, võib tarbija pöörduda Tarbijakaitse ja Tehnilise Järelevalve Ameti (TTJA, ttja.ee) juures tegutseva tarbijavaidluste komisjoni, pädeva kohtu või ELi piiriülese vaidluse korral Euroopa tarbijakeskuse poole."
+        ]
+      ]
+    }
+  },
+  "privacy": {
+    "ru": {
+      "title": "Политика конфиденциальности",
+      "subtitle": "Правила обработки данных на qse-lab.com",
+      "intro": "",
+      "sections": [
+        [
+          "1. Кто обрабатывает данные",
+          "За обработку персональных данных для собственных целей отвечает {company}. Контакты приведены в разделе «Юридическая информация»."
+        ],
+        [
+          "2. Какие данные и зачем обрабатываем",
+          "При обращении через формы, email или другие каналы связи обрабатываем контактные данные, сведения о компании, запросе и проекте, предоставленные материалы и переписку. Для заключения и исполнения договоров также обрабатываем необходимые договорные, платёжные и расчётные сведения. Основание - действия по запросу клиента до заключения договора и исполнение договора; для контактных лиц организаций - законный интерес в деловом взаимодействии. Без необходимых сведений обработка заявки или исполнение договора может быть невозможным.",
+          "Технические данные (например, IP-адрес, сведения о браузере и событиях безопасности) используются для работы и защиты сайта на основании законного интереса. Бухгалтерские данные обрабатываются для выполнения правовых обязанностей. При деловом обращении можем использовать контактные сведения из общедоступных реестров, сайтов организаций и деловых каталогов на основании законного интереса и только с соблюдением правил прямого маркетинга. Там, где требуется согласие, запрашиваем его заранее. От деловых рекламных сообщений можно отказаться в любое время, в том числе ответом на сообщение; после отказа такая рассылка прекращается."
+        ],
+        [
+          "3. Получатели и безопасность",
+          "Для работы сайта и выполнения заказов привлекаются поставщики размещения сайта, связи, электронной почты, управления обращениями, бухгалтерских и иных необходимых сервисов. Передача ограничена соответствующей целью. Данные также могут предоставляться государственным органам по закону. Если данные передаются за пределы ЕЭЗ, применяются предусмотренные GDPR основания и гарантии, включая решения об адекватности или стандартные договорные положения, в зависимости от получателя. Информацию о гарантиях можно запросить у Компании. Принимаем надлежащие меры защиты данных."
+        ],
+        [
+          "4. Сроки хранения",
+          "Заявки и переписку храним в течение срока, необходимого для рассмотрения запросов, сотрудничества и защиты прав; технические сведения - в течение срока, необходимого для безопасности. Бухгалтерские документы хранятся по закону, как правило, семь лет. После достижения цели данные удаляются или обезличиваются, кроме сведений, хранение которых необходимо по закону или для защиты прав."
+        ],
+        [
+          "5. Cookies и права пользователя",
+          "Необходимые технологии хранения используются для работы сайта и пользовательских настроек. Необязательные аналитические и рекламные технологии применяются только после требуемого информирования и согласия. Пользователь вправе запросить доступ, исправление, удаление, ограничение и переносимость данных, возразить против обработки на основании законного интереса, в том числе против прямого маркетинга, и отозвать согласие. Обращения рассматриваются в сроки GDPR. Жалобу можно подать в Andmekaitse Inspektsioon (aki.ee) или другой компетентный орган."
+        ]
+      ]
+    },
+    "en": {
+      "title": "Privacy Policy",
+      "subtitle": "How we process data on qse-lab.com",
+      "intro": "",
+      "sections": [
+        [
+          "1. Who processes your data",
+          "{company} is the controller of personal data it processes for its own purposes. Contact details are available under Legal Information."
+        ],
+        [
+          "2. What data we process and why",
+          "When you contact us via forms, email or other channels, we process contact details, information about the company, enquiry and project, the materials provided and correspondence. To enter into and perform contracts, we also process the necessary contractual, payment and billing information. The legal bases are taking steps at the client’s request before entering into a contract and performance of the contract. For contact persons of organisations, the basis is our legitimate interest in business communication. Without the necessary information, we may be unable to process an enquiry or perform a contract.",
+          "We use technical data (such as IP address, browser information and security events) to operate and protect the website on the basis of legitimate interest. We process accounting data to comply with legal obligations. For business outreach, we may use contact information from public registers, organisations’ websites and business directories on the basis of legitimate interest and only in compliance with direct marketing rules. Where consent is required, we obtain it in advance. You can opt out of business marketing messages at any time, including by replying to a message. We stop sending such messages once you opt out."
+        ],
+        [
+          "3. Recipients and security",
+          "To operate the website and fulfil orders, we use providers of hosting, communications, email, enquiry management, accounting and other necessary services. Data sharing is limited to the relevant purpose. Data may also be disclosed to public authorities in accordance with the law. For transfers outside the EEA, we rely on the grounds and safeguards provided for by the GDPR, including adequacy decisions or standard contractual clauses, depending on the recipient. You may request information on safeguards from the Company. We take appropriate measures to protect data."
+        ],
+        [
+          "4. Retention periods",
+          "We retain enquiries and correspondence for as long as necessary to handle requests, work together and protect rights. We retain technical information for as long as necessary for security. Accounting records are retained as required by law, generally for seven years. Once the purpose has been fulfilled, data is deleted or anonymised, except where retention is necessary by law or to protect rights."
+        ],
+        [
+          "5. Cookies and your rights",
+          "We use necessary storage technologies for website functionality and user preferences. Optional analytics and advertising technologies are used only after the required information has been provided and consent obtained. You have the right to request access to, rectification or erasure of your data, restriction of processing and data portability, to object to processing based on legitimate interest, including direct marketing, and to withdraw consent. We handle requests within the time limits set by the GDPR. You may lodge a complaint with the Estonian Data Protection Inspectorate (Andmekaitse Inspektsioon, aki.ee) or another competent authority."
+        ]
+      ]
+    },
+    "et": {
+      "title": "Privaatsuspoliitika",
+      "subtitle": "Andmete töötlemise põhimõtted veebilehel qse-lab.com",
+      "intro": "",
+      "sections": [
+        [
+          "1. Kes andmeid töötleb",
+          "Enda eesmärkidel töödeldavate isikuandmete vastutav töötleja on {company}. Kontaktandmed on jaotises „Õigusteave“."
+        ],
+        [
+          "2. Milliseid andmeid ja miks töötleme",
+          "Kui võtate meiega ühendust vormi, e-posti või muu sidekanali kaudu, töötleme kontaktandmeid, teavet ettevõtte, päringu ja projekti kohta, esitatud materjale ning kirjavahetust. Lepingu sõlmimiseks ja täitmiseks töötleme ka vajalikke lepingu-, makse- ja arveldusandmeid. Õiguslik alus on kliendi taotlusel lepingu sõlmimisele eelnevate meetmete võtmine ja lepingu täitmine. Organisatsioonide kontaktisikute puhul on aluseks õigustatud huvi ärisuhtluse vastu. Vajalike andmeteta ei pruugi päringu menetlemine või lepingu täitmine olla võimalik.",
+          "Tehnilisi andmeid (näiteks IP-aadress, brauseri andmed ja teave turvasündmuste kohta) kasutame õigustatud huvi alusel veebilehe toimimiseks ja kaitsmiseks. Raamatupidamisandmeid töötleme juriidiliste kohustuste täitmiseks. Ärikontakti loomiseks võime kasutada avalikest registritest, organisatsioonide veebilehtedelt ja ärikataloogidest saadud kontaktandmeid õigustatud huvi alusel ning üksnes otseturustuse nõudeid järgides. Kui nõusolek on vajalik, küsime seda eelnevalt. Ärilistest reklaamteadetest saab igal ajal loobuda, sealhulgas teatele vastates. Pärast loobumist lõpetame selliste teadete saatmise."
+        ],
+        [
+          "3. Andmete saajad ja turvalisus",
+          "Veebilehe käitamiseks ja tellimuste täitmiseks kasutame veebimajutuse, side-, e-posti, päringute haldamise, raamatupidamis- ja muude vajalike teenuste pakkujaid. Andmeid edastame ainult vastava eesmärgi piires. Andmeid võidakse seaduse kohaselt edastada ka riigiasutustele. Andmete edastamisel väljapoole Euroopa Majanduspiirkonda kasutame isikuandmete kaitse üldmääruses (GDPR) ette nähtud aluseid ja kaitsemeetmeid, sealhulgas olenevalt saajast kaitse piisavuse otsuseid või lepingu tüüptingimusi. Kaitsemeetmete kohta saab teavet küsida ettevõttelt. Rakendame andmete kaitseks asjakohaseid meetmeid."
+        ],
+        [
+          "4. Säilitamistähtajad",
+          "Päringuid ja kirjavahetust säilitame nii kaua, kui on vaja päringute menetlemiseks, koostööks ja õiguste kaitseks. Tehnilisi andmeid säilitame nii kaua, kui see on turvalisuse tagamiseks vajalik. Raamatupidamisdokumente säilitame seaduse kohaselt üldjuhul seitse aastat. Eesmärgi saavutamisel andmed kustutatakse või muudetakse anonüümseks, välja arvatud juhul, kui säilitamine on vajalik seadusest tulenevalt või õiguste kaitseks."
+        ],
+        [
+          "5. Küpsised ja kasutaja õigused",
+          "Vajalikke salvestustehnoloogiaid kasutame veebilehe toimimiseks ja kasutaja eelistuste säilitamiseks. Valikulisi analüüsi- ja reklaamitehnoloogiaid kasutame alles pärast nõutava teabe esitamist ja nõusoleku saamist. Kasutajal on õigus taotleda juurdepääsu andmetele, andmete parandamist ja kustutamist, töötlemise piiramist ja andmete ülekandmist, esitada vastuväiteid õigustatud huvil põhinevale töötlemisele, sealhulgas otseturustusele, ning võtta nõusolek tagasi. Taotlusi menetleme GDPRis sätestatud tähtaegade jooksul. Kaebuse võib esitada Andmekaitse Inspektsioonile (aki.ee) või muule pädevale asutusele."
+        ]
+      ]
     }
   }
 };

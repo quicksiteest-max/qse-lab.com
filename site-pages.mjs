@@ -97,6 +97,66 @@ function servicesPage(ui, extras) {
     <div class="qse-page-actions">${link('/#services', ui.pricing, 'qse-page-button')}${link('/contact', ui.discuss, 'qse-page-button qse-page-button--primary')}</div>`;
 }
 
+import { QSE_DEMO } from './assets/automation/demo-data.js';
+const scenarioDescriptions = {
+  orders: ['От письма до заказа без ручного ввода.', 'Turn emails into orders without retyping.', 'E-kirjast tellimuseks käsitsi sisestamata.'],
+  booking: ['Запись в календаре и подтверждение клиенту.', 'Book a time and confirm it with the customer.', 'Aeg kalendrisse ja kinnitus kliendile.'],
+  crm: ['Заявки и этапы продаж в одном месте.', 'Track enquiries and sales stages in one place.', 'Päringud ja müügietapid ühes kohas.'],
+  assistant: ['Ответы на вопросы и помощь с выбором.', 'Answer questions and help customers choose.', 'Vastused küsimustele ja abi valiku tegemisel.'],
+  office: ['Задачи, сроки и напоминания для команды.', 'Tasks, deadlines and reminders for the team.', 'Tiimi ülesanded, tähtajad ja meeldetuletused.']
+};
+
+function automationDemo(lang) {
+  const d = QSE_DEMO[lang];
+  const process = {ru:'Как это работает', en:'How it works', et:'Kuidas see töötab'}[lang];
+  const cards = d.scenarios.map(([id,label]) =>
+    `<button type="button" class="qd-feature" data-feature="${id}" aria-pressed="${id==='orders'}" aria-controls="qd-workspace">
+      <img src="/assets/automation/${id}.svg" width="100" height="80" alt="">
+      <strong>${escape(label)}</strong>
+      <small>${escape(scenarioDescriptions[id][['ru','en','et'].indexOf(lang)])}</small>
+    </button>`).join('');
+  const hint = {
+    ru: 'Выберите карточку, чтобы посмотреть соответствующий сценарий ниже',
+    en: 'Select a card to view the corresponding scenario below.',
+    et: 'Vali kaart, et näha allpool vastavat stsenaariumi.'
+  };
+  const tabs = d.scenarios.map(([id,label]) =>
+    `<button type="button" class="qd-tab" data-scenario="${id}" aria-pressed="${id==='orders'}">${escape(label)}</button>`).join('');
+  return `<section class="qse-demo" id="qse-automation-demo" aria-labelledby="qd-title">
+    <div class="qd-heading"><h2 id="qd-title">${escape({ru:'Решения в действии',en:'Solutions in Action',et:'Lahendused praktikas'}[lang])}</h2>
+    </div>
+    <p class="qd-tagline">${escape(d.title)}</p>
+    <p class="qd-intro">${escape(d.intro)}</p>
+    <div data-interactive hidden>
+      <p class="qd-hint" id="qd-hint">${hint[lang]}</p>
+      <div class="qd-features" role="group" aria-labelledby="qd-hint">${cards}</div>
+      <div class="qd-workspace" id="qd-workspace">
+        <div class="qd-top">
+          <div><h3>${escape(d.demo)}</h3><div class="qd-meta">${escape(d.example)}</div></div>
+          <div class="qd-status" role="status"></div>
+        </div>
+        <div class="qd-tabs" role="group" aria-label="${escape(d.choose)}">${tabs}</div>
+        <div class="qd-progress" aria-hidden="true"><i></i></div>
+        <div class="qd-actions">
+          <button type="button" class="qd-primary"></button>
+          <button type="button" class="qd-secondary qd-pause"></button>
+          <button type="button" class="qd-secondary qd-reset">${escape(d.reset)}</button>
+        </div>
+        <div class="qd-columns">
+          <div class="qd-column"><span class="qd-label">${escape(d.incoming)}</span><div class="qd-card qd-input"></div></div>
+          <div class="qd-column"><span class="qd-label">${process}</span><ol class="qd-steps"></ol></div>
+          <div class="qd-column"><span class="qd-label">${escape(d.result)}</span><div class="qd-record" aria-live="polite"></div></div>
+        </div>
+      </div>
+      <div class="qd-benefit"><span class="qd-label">${escape(d.benefit)}</span><p></p></div>
+    </div>
+    <div class="qd-bottom">
+      <div><h3>${escape(d.ctaTitle)}</h3><p>${escape(d.ctaBody)}</p></div>
+      ${link(contacts('crm'),d.cta,'qd-cta')}
+    </div>
+  </section>`;
+}
+
 function servicePage(key, lang) {
   const ui = copy[lang];
   const service = ui[key];
@@ -117,10 +177,18 @@ function servicePage(key, lang) {
     actions.unshift(link(quizDemo(lang), ui.quizDemo, 'qse-page-button'));
     demo = video('ai-business-audit', 'quiz', mediaLabel);
   }
-  return `<div class="qse-page-actions qse-page-actions--top">${topActions.concat(actions).join('')}</div>
+  const buttons = `<div class="qse-page-actions qse-page-actions--top">${topActions.concat(actions).join('')}</div>`;
+  const hero = key === 'crm' ? `<div class="crm-hero">
+    <div class="qse-page-heading">
+      ${link('/services', '‹ ' + ui.allServices, 'qse-back')}
+      <h1>${escape(service.title)}</h1><p>${escape(service.intro)}</p>${buttons}
+    </div>
+    <img src="/assets/automation/hero.svg" width="580" height="320" fetchpriority="high" alt="">
+  </div>` : buttons;
+  return `${hero}
     <div class="qse-page-grid qse-page-grid--pair">${service.details.map(([title, body]) =>
       `<section class="qse-page-card qse-service-card qse-accent-${key}"><h2>${escape(title)}</h2><p>${escape(body)}</p></section>`).join('')}</div>
-    <section id="demo" class="qse-page-section qse-case-study">
+    ${key === 'crm' ? automationDemo(lang) : ''}<section id="demo" class="qse-page-section qse-case-study">
       <h2>${escape(service.example)}</h2>
       <p>${escape(service.exampleText)}</p>
       ${service.result ? `<p>${escape(service.result)}</p>` : ''}
@@ -174,7 +242,7 @@ export function renderSitePage(route, lang, { form, footer, extras }) {
     <meta name="theme-color" content="#020617">
     <meta property="og:image" content="https://qse-lab.com/assets/qse-lab-social-1200x630.jpg">
     <link rel="icon" href="/assets/favicon.svg"><link rel="canonical">
-    ${siteHeaderAssets}
+    ${siteHeaderAssets}${key === 'crm' ? '<link rel="stylesheet" href="/assets/automation/demo.css"><script type="module" src="/assets/automation/demo-ui.js"></script>' : ''}
     ${isBusinessStart ? `${businessStartStyles}<script src="/assets/business-start.js" defer></script>
       <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:image" content="https://qse-lab.com/assets/qse-lab-social-1200x630.jpg">` : ''}
@@ -182,7 +250,7 @@ export function renderSitePage(route, lang, { form, footer, extras }) {
   </head><body class="qse-subpage">
     ${siteHeader(route, lang)}
     <main class="${isBusinessStart ? 'qse-start-page' : 'qse-page qse-accent-' + key}${key === 'contact' ? ' qse-contact-page' : ''}">
-      ${isBusinessStart ? '' : `<div class="qse-page-heading">
+      ${isBusinessStart || key === 'crm' ? '' : `<div class="qse-page-heading">
         ${isService ? link('/services', '‹ ' + ui.allServices, 'qse-back') : ''}
         <h1>${escape(title)}</h1><p>${escape(intro)}</p>
       </div>`}

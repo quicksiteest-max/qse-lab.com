@@ -23,15 +23,5 @@ globalThis.qseSeo = {
       et: { title: 'Konsultandi kodulehe näidis — QSE Lab', description: 'Maksim Orlov on QSE Labi loodud ärikonsultandi veebilehe demo. Vaata eksperdi teenuste esitlust, kujundust ja päringuvormi. Arutame teie ettevõtte kodulehe loomist.' },
       en: { title: 'Consultant Website Demo — QSE Lab Web Design', description: 'Maxim Orlov is a business consultant website demo by QSE Lab. Explore a service-led layout, responsive design and an enquiry form. Discuss a website for your own business.' }
     },
-    '/terms': {
-      ru: { title: 'Условия разработки сайтов — QSE Lab', description: 'Условия сотрудничества с QSE Lab: согласование проекта, стоимость, оплата 50/50, правки, сроки, передача сайта и дополнительные услуги.' },
-      et: { title: 'Kodulehe loomise koostöötingimused — QSE Lab', description: 'QSE Labi koostöötingimused: projekti kokkulepped, hind, tasumine 50/50, parandusringid, tähtajad, veebilehe üleandmine ja lisateenused.' },
-      en: { title: 'Website Development Terms — QSE Lab', description: 'QSE Lab cooperation terms: project scope, pricing, 50/50 payments, revision rounds, timelines, website handover and additional services.' }
-    },
-    '/warranty': {
-      ru: { title: 'Техническая гарантия на сайт — QSE Lab', description: '14 дней технической гарантии QSE Lab после запуска сайта: какие ошибки исправляются бесплатно и чем гарантия отличается от текущего обслуживания.' },
-      et: { title: 'Veebilehe tehniline garantii — QSE Lab', description: 'QSE Labi 14-päevane tehniline garantii pärast veebilehe käivitamist: tasuta veaparandused ning garantii ja jooksva hoolduse erinevus.' },
-      en: { title: 'Website Technical Warranty — QSE Lab', description: 'QSE Lab provides a 14-day technical warranty after website launch. Learn which errors are fixed free of charge and how warranty differs from ongoing maintenance.' }
-    }
   }
 };

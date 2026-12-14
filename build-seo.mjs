@@ -4,22 +4,21 @@ import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { parseHTML } from 'linkedom';
 import { enhanceHome, languagePath, pageMetadata, projectOptions, renderSitePage, siteHeader, siteHeaderAssets } from './site-pages.mjs';
+import { legalPage, legalMetadata, siteFooter, footerStyle, privacyNotice } from './legal-page.js';
 const read=f=>fs.readFileSync(f,'utf8');
 const write=(f,s)=>{fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,s);};
 const context=vm.createContext({window:{}});
-for(const f of ['seo-data.js','site-copy.js','legal-content.js','consultant-et.js'])vm.runInContext(read(f),context);
+for(const f of ['seo-data.js','site-copy.js','consultant-et.js'])vm.runInContext(read(f),context);
 const seo=context.qseSeo;
-Object.assign(seo.pages,pageMetadata);
-const routes={'/':'index.html','/beauty':'beauty.html','/clinic-demo':'clinic-demo.html','/consultant-demo':'consultant-demo.html','/terms':'terms.html','/warranty':'warranty.html',
+Object.assign(seo.pages,pageMetadata,legalMetadata);
+const routes={'/':'index.html','/beauty':'beauty.html','/clinic-demo':'clinic-demo.html','/consultant-demo':'consultant-demo.html',...Object.fromEntries(Object.keys(legalMetadata).map(route=>[route,route.slice(1)+'.html'])),
  ...Object.fromEntries(Object.keys(pageMetadata).map(route=>[route,route.slice(1)+(route.endsWith('/')?'index.html':'.html')]))};
 const escape=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-const rich=s=>escape(s).replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>');
 const url=(route,lang)=>seo.origin+languagePath(route,lang);
 const dictionary=(html,start,end,name)=>{vm.runInContext(`globalThis.${name} = (() => { ${html.slice(html.indexOf(start),html.indexOf(end))} return translations; })();`,context);return context[name];};
 const home=dictionary(read('index.html'),'const translations =','const translate =','homeTranslations');
 const beauty=dictionary(read('beauty.html'),'const translations =','const metaDescription =','beautyTranslations');
 const clinic=dictionary(read('clinic-demo.html'),'const translations =','const pageMeta =','clinicTranslations');
-const legalLabels={ru:{home:'На главную',contents:'На этой странице',terms:'Условия сотрудничества',warranty:'Техническая гарантия',eyebrow:'QSE LAB · ИНФОРМАЦИЯ'},et:{home:'Avalehele',contents:'Sellel lehel',terms:'Koostöötingimused',warranty:'Tehniline garantii',eyebrow:'QSE LAB · TEAVE'},en:{home:'Back to home',contents:'On this page',terms:'Terms of cooperation',warranty:'Technical warranty',eyebrow:'QSE LAB · INFORMATION'}};
 function visitText(node,fn){for(const c of [...node.childNodes]){if(c.nodeType===3)fn(c);else if(c.nodeType===1&&!['SCRIPT','STYLE'].includes(c.tagName))visitText(c,fn);}}
 function setMeta(d,key,value,property=false){let el=d.querySelector(`meta[${property?'property':'name'}="${key}"]`);if(!el){el=d.createElement('meta');el.setAttribute(property?'property':'name',key);d.head.append(el);}el.content=value;}
 
@@ -30,13 +29,10 @@ function localizeHomeCopy(element,lang){
  }
 }
 
-const homeFooter=parseHTML(read('index.html')).document.querySelector('footer').outerHTML;
 const contactForm=read('contact-form.html');
 const serviceExtras=read('service-extras.html');
 
 function sitePage(route,lang){
- const footer=parseHTML(homeFooter).document.firstElementChild;
- localizeHomeCopy(footer,lang);
  let form='';
  let extras='';
  if(route==='/contact'){
@@ -54,12 +50,12 @@ function sitePage(route,lang){
    localizeHomeCopy(element,lang);
    extras=element.outerHTML;
  }
- return renderSitePage(route,lang,{form,footer:footer.outerHTML,extras});
+ return renderSitePage(route,lang,{form,footer:'<footer></footer>',extras});
 }
 
 function render(route,lang){
  const newPage=Object.hasOwn(pageMetadata,route);
- const {document:d}=parseHTML(newPage?sitePage(route,lang):read(routes[route]));
+ const {document:d}=parseHTML(newPage?sitePage(route,lang):Object.hasOwn(legalMetadata,route)?read("terms.html"):read(routes[route]));
  d.body.normalize();
  if(route==='/'){
    localizeHomeCopy(d.body,lang);
@@ -72,20 +68,21 @@ function render(route,lang){
    for(const el of d.querySelectorAll('[data-en-placeholder]'))el.setAttribute('placeholder',lang==='et'?(context.qseConsultantEt[el.dataset.enPlaceholder]||el.dataset.enPlaceholder):el.dataset[lang+'Placeholder']);
    visitText(d.body,n=>{if(n.nodeValue.trim()==='Максим Орлов')n.nodeValue=n.nodeValue.replace('Максим Орлов',lang==='et'?'Maksim Orlov':lang==='en'?'Maxim Orlov':'Максим Орлов');});
  }else if(!newPage){
-   const kind=route.slice(1),data=context.window.qseLegal[kind][lang],ui=legalLabels[lang];
-   for(const el of d.querySelectorAll('[data-home]')){el.textContent=ui.home;el.href='/';}
-   d.querySelector('.topbar').remove();
+   const key=route.slice(1);
+   d.body.dataset.page=key;
    d.body.insertAdjacentHTML('afterbegin',siteHeader(route,lang));
    d.head.insertAdjacentHTML('beforeend',siteHeaderAssets);
-   d.querySelector('[data-eyebrow]').textContent=ui.eyebrow;d.querySelector('[data-title]').textContent=data.title;
-   d.querySelector('[data-intro]').innerHTML=data.intro.map(p=>`<p>${rich(p)}</p>`).join('');
-   d.querySelector('[data-contents-label]').textContent=ui.contents;
-   d.querySelector('[data-contents]').innerHTML=data.sections.map((s,i)=>`<a href="#section-${i+1}">${escape(s[0])}</a>`).join('');
-   d.querySelector('[data-sections]').innerHTML=data.sections.map((s,i)=>`<section id="section-${i+1}"><h2>${escape(s[0])}</h2>${s.slice(1).map(p=>`<p>${rich(p)}</p>`).join('')}</section>`).join('')+`<div class="ending"><p>${rich(data.ending)}</p></div>`;
-   for(const el of d.querySelectorAll('[data-terms-link]')){el.textContent=ui.terms;el.href='/terms';}for(const el of d.querySelectorAll('[data-warranty-link]')){el.textContent=ui.warranty;el.href='/warranty';}
+   d.querySelector('main').innerHTML=legalPage(key,lang);
  }
  const demo=d.querySelector('.qse-demo-navigation');
- if(!demo)d.documentElement.classList.add('qse-has-site-header');
+ if(!demo){
+   d.documentElement.classList.add('qse-has-site-header');
+   d.head.insertAdjacentHTML('beforeend',footerStyle);
+   d.querySelector('footer').outerHTML=siteFooter(lang);
+   for(const button of d.querySelectorAll('form button[type="submit"]')){
+     button.insertAdjacentHTML('afterend',privacyNotice(lang));
+   }
+ }
  const attributes={
    'Выбор языка':{et:'Keele valik',en:'Language selection'},'Основная навигация':{et:'Põhinavigatsioon',en:'Main navigation'},'Мобильная навигация':{et:'Mobiilinavigatsioon',en:'Mobile navigation'},'Ключевые показатели':{et:'Põhinäitajad',en:'Key figures'},'Разделы':{et:'Jaotised',en:'Sections'},'Открыть меню':{et:'Ava menüü',en:'Open menu'},'5 звёзд':{et:'5 tärni',en:'5 stars'},
    'AERIS Clinic — на главную':{et:'AERIS Clinic — avalehele',en:'AERIS Clinic — home'},'Максим Орлов — на главную':{et:'Maksim Orlov — avalehele',en:'Maxim Orlov — home'},
@@ -155,10 +152,13 @@ for(const [route,file] of Object.entries(routes)){
    write('dist/ru/'+file,document.toString());
  }else write('dist/ru/'+file,pages[route].ru);
 }
-for(const f of ['seo-data.js','site-copy.js','consultant-et.js','legal-content.js','legal-page.js','legal-page.css','_redirects','robots.txt'])write('dist/'+f,read(f));
+for(const f of ['seo-data.js','site-copy.js','consultant-et.js','legal-page.css','_redirects','robots.txt'])write('dist/'+f,read(f));
+for(const prefix of ['','ru/'])write('dist/'+prefix+'warranty.html',read('warranty.html'));
 const {document:thanks}=parseHTML(read('thank-you.html'));
 thanks.documentElement.classList.add('qse-has-site-header');
-thanks.head.insertAdjacentHTML('beforeend',siteHeaderAssets);
+thanks.head.insertAdjacentHTML('beforeend',siteHeaderAssets+footerStyle);
+thanks.querySelector('main').insertAdjacentHTML('afterend',siteFooter('en')+
+  ['ru','et'].map(lang=>'<template data-footer="'+lang+'">'+siteFooter(lang)+'</template>').join(''));
 const thanksHeaders=seo.languages.filter(lang=>lang!=='en').map(lang=>
  `<template data-site-header-language="${lang}">${siteHeader('/thank-you',lang)}</template>`);
 thanks.querySelector('[data-site-header]').outerHTML=siteHeader('/thank-you','en')+thanksHeaders.join('');

@@ -164,6 +164,8 @@
       const selected = window.qseLanguage.initial;
       const localizedHeader = document.querySelector(`template[data-site-header-language="${selected}"]`);
       if (localizedHeader) document.querySelector('.qse-header').replaceWith(localizedHeader.content.cloneNode(true));
+      const footer = document.querySelector('template[data-footer="' + selected + '"]');
+      if (footer) document.querySelector('footer').replaceWith(footer.content.cloneNode(true));
       document.documentElement.lang = selected;
       document.title = copy[selected].pageTitle;
       document.querySelectorAll("[data-i18n]").forEach(element => {

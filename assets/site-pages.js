@@ -30,3 +30,20 @@ if (projectForm) {
     });
   }
 }
+
+document.addEventListener('click', event => {
+  const toggle = document.querySelector('.qse-menu-toggle');
+  if (!toggle) return;
+  if (toggle.contains(event.target)) {
+    toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+  } else if (!event.target.closest('.qse-site-nav summary')) {
+    toggle.setAttribute('aria-expanded', 'false');
+  }
+});
+document.addEventListener('keydown', event => {
+  const open = document.querySelector('.qse-menu-toggle[aria-expanded="true"]');
+  if (open && event.key === 'Escape') {
+    open.setAttribute('aria-expanded', 'false');
+    open.focus();
+  }
+});

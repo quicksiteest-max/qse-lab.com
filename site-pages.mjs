@@ -43,7 +43,7 @@ const formDemo = (lang, from) => `/demos/digital-agency/${lang === 'ru' ? 'ru/' 
 const quizDemo = lang => '/demos/ai-business-audit/?lang=' + lang;
 const contacts = project => '/contact' + (project ? '?project=' + project : '');
 
-export const languagePath = (route, lang) => lang === 'ru' ? '/ru' + route : lang === 'x-default' ? route : route + '?lang=' + lang;
+export const languagePath = (route, lang) => lang === 'ru' ? '/ru' + route : lang !== 'et' ? route : route + '?lang=' + lang;
 
 export function siteHeader(route, lang) {
   const ui = copy[lang];
@@ -51,7 +51,10 @@ export function siteHeader(route, lang) {
     `<a class="qse-nav-link" href="${languagePath(href, lang)}"${href === route ? ' aria-current="page"' : ''}>${escape(label)}</a>`;
   return `<div class="qse-header"><header class="qse-site-header">
     <a class="qse-brand" href="${languagePath('/', lang)}"><span aria-hidden="true"></span>QSE Lab</a>
-    <nav class="qse-site-nav" aria-label="${ui.nav}">
+    <button class="qse-menu-toggle" type="button" aria-label="${ui.nav}" aria-expanded="false" aria-controls="qse-navigation">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg>
+    </button>
+    <nav id="qse-navigation" class="qse-site-nav" aria-label="${ui.nav}">
       ${navLink('/', ui.home)}
       <details class="qse-site-services">
         <summary class="qse-nav-link"${route === '/services' || route.startsWith('/services/') ? ' aria-current="true"' : ''}>${ui.services} <span aria-hidden="true"></span></summary>
@@ -63,6 +66,10 @@ export function siteHeader(route, lang) {
       ${navLink(businessStartPath, 'Business Start')}
       ${navLink('/portfolio', ui.portfolio)}
       ${navLink('/contact', ui.contact)}
+      <a class="qse-nav-link qse-apps-link" href="https://apps.qse-lab.com/">
+        <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="#d78bff"><path d="M1 7 12 1l11 6-11 6zM1 12l3-1.6 8 4.4 8-4.4 3 1.6-11 6zM1 17l3-1.6 8 4.4 8-4.4 3 1.6-11 6z"/></svg>
+        QSE Apps <span aria-hidden="true">↗</span>
+      </a>
     </nav>
     <div class="language-switcher" role="group" aria-label="${ui.language}">
       ${['en', 'et', 'ru'].map(code => `<a data-language="${code}" href="${route === '/thank-you' ? route + '?lang=' + code : languagePath(route, code)}" hreflang="${code}" lang="${code}"${code === lang ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`).join('')}
@@ -111,7 +118,7 @@ function automationDemo(lang) {
   const process = {ru:'Как это работает', en:'How it works', et:'Kuidas see töötab'}[lang];
   const cards = d.scenarios.map(([id,label]) =>
     `<button type="button" class="qd-feature" data-feature="${id}" aria-pressed="${id==='orders'}" aria-controls="qd-workspace">
-      <img src="/assets/automation/${id}.svg" width="100" height="80" alt="">
+      <img src="/assets/automation/${id}.svg" width="100" height="80" alt="" role="presentation">
       <strong>${escape(label)}</strong>
       <small>${escape(scenarioDescriptions[id][['ru','en','et'].indexOf(lang)])}</small>
     </button>`).join('');
@@ -183,7 +190,7 @@ function servicePage(key, lang) {
       ${link('/services', '‹ ' + ui.allServices, 'qse-back')}
       <h1>${escape(service.title)}</h1><p>${escape(service.intro)}</p>${buttons}
     </div>
-    <img src="/assets/automation/hero.svg" width="580" height="320" fetchpriority="high" alt="">
+    <img src="/assets/automation/hero.svg" width="580" height="320" fetchpriority="high" alt="" role="presentation">
   </div>` : buttons;
   return `${hero}
     <div class="qse-page-grid qse-page-grid--pair">${service.details.map(([title, body]) =>
@@ -243,7 +250,8 @@ export function renderSitePage(route, lang, { form, footer, extras }) {
     <meta property="og:image" content="https://qse-lab.com/assets/qse-lab-social-1200x630.jpg">
     <link rel="icon" href="/assets/favicon.svg"><link rel="canonical">
     ${siteHeaderAssets}${key === 'crm' ? '<link rel="stylesheet" href="/assets/automation/demo.css"><script type="module" src="/assets/automation/demo-ui.js"></script>' : ''}
-    ${isBusinessStart ? `${businessStartStyles}<script src="/assets/business-start.js" defer></script>
+    ${route === '/contact' ? '<script type="module" src="/assets/project-request.js"></script>' : ''}
+    ${isBusinessStart ? `${businessStartStyles}<script type="module" src="/assets/business-start.js"></script>
       <meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
       <meta name="twitter:image" content="https://qse-lab.com/assets/qse-lab-social-1200x630.jpg">` : ''}
     <title></title>
@@ -262,6 +270,11 @@ export function renderSitePage(route, lang, { form, footer, extras }) {
 
 export function enhanceHome(document, lang) {
   const ui = copy[lang];
+  document.querySelector('.apps-caption').textContent = {
+    ru: 'Наши цифровые приложения и сервисы',
+    en: 'Our digital apps and services',
+    et: 'Meie digirakendused ja teenused'
+  }[lang];
   const header = document.querySelector('header[data-site-header]');
   header.outerHTML = siteHeader('/', lang);
   document.querySelector('head').insertAdjacentHTML('beforeend', siteHeaderAssets + businessStartStyles);

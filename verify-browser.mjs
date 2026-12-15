@@ -7,7 +7,7 @@ const {chromium}=require('playwright');
 const {server}=await import('./local-preview.mjs');
 const browser=await chromium.launch({headless:true,channel:'msedge'});
 const base='http://127.0.0.1:'+(process.env.QSE_PREVIEW_PORT||4173);
-const localeUrl=(route,lang)=>lang==='ru'?'/ru'+route:route+'?lang='+lang;
+const localeUrl=(route,lang)=>lang==='ru'?'/ru'+route:lang==='et'?route+'?lang=et':route;
 const results=[],errors=[];
 const interactionsOnly=process.argv.includes('--interactions');
 const headerGeometry=page=>page.locator('.qse-site-header').evaluate(header=>{
@@ -163,11 +163,11 @@ for(const width of interactionsOnly?[390]:[360,768,1440]){
      await dialog.locator('[data-start-close]').click();
      const nextLanguage=lang==='en'?'et':'en';
      await page.locator(`.language-switcher a[data-language="${nextLanguage}"]`).click();
-     assert.equal(page.url(),base+route+'?lang='+nextLanguage);
+     assert.equal(page.url(),base+localeUrl(route,nextLanguage));
      assert.equal(await page.locator('html').getAttribute('lang'),nextLanguage);
      assert.equal(await page.locator('footer a[href*="/business-start/"]').count(),0);
      await page.locator('.qse-site-nav a[href*="/business-start/"]').click();
-     assert.equal(page.url(),base+route+'?lang='+nextLanguage);
+     assert.equal(page.url(),base+localeUrl(route,nextLanguage));
    }else if(route==='/services'){
      assert.ok(await page.locator('.qse-extras').isVisible());
      const accent=page.locator('.qse-service-card.qse-accent-quiz');
@@ -231,10 +231,9 @@ for(const width of interactionsOnly?[390]:[360,768,1440]){
    }
    results.push({width,route,lang,...metadata});
  }
- // Saved selections apply to unqualified entries, while explicit links retain their language.
+ // Canonical links keep their language even after a different saved selection.
  await page.goto(base+'/?lang=en');
  await page.locator('a[data-language="et"]').click();
- await page.goto(base+'/');
  await page.waitForURL(base+'/?lang=et');
  assert.equal(await page.locator('html').getAttribute('lang'),'et');
  await page.goto(base+'/ru/terms');
@@ -242,8 +241,8 @@ for(const width of interactionsOnly?[390]:[360,768,1440]){
  assert.equal(await page.evaluate(()=>localStorage.getItem('quicksite-language')),'et');
  await page.locator('a[data-language="ru"]').click();
  await page.goto(base+'/business-start/?source=check#subscription-plans');
- await page.waitForURL(base+'/ru/business-start/?source=check#subscription-plans');
- assert.equal(await page.locator('html').getAttribute('lang'),'ru');
+ await page.waitForURL(base+'/business-start/?source=check#subscription-plans');
+ assert.equal(await page.locator('html').getAttribute('lang'),'en');
  await page.goto(base+'/?lang=en');
  assert.equal(await page.locator('html').getAttribute('lang'),'en');
  assert.equal(await page.evaluate(()=>localStorage.getItem('quicksite-language')),'ru');
@@ -260,7 +259,7 @@ for(const width of interactionsOnly?[390]:[360,768,1440]){
  await page.route(url=>url.pathname==='/thank-you'&&url.searchParams.get('lang')==='en',async route=>{
    if(route.request().method()!=='POST')return route.continue();
    payload=new URLSearchParams(route.request().postData());
-   await route.fulfill({status:303,headers:{Location:base+'/thank-you?lang=en'}});
+   await route.continue();
  },{times:1});
  await Promise.all([page.waitForURL(base+'/thank-you?lang=en'),page.locator('button[type="submit"]').click()]);
  assert.equal(payload.get('form-name'),'project-request');

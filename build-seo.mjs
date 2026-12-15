@@ -94,8 +94,8 @@ function render(route,lang){
  if(lang!=='ru')for(const el of d.querySelectorAll('[alt],[aria-label]'))for(const attr of ['alt','aria-label']){const text=attributes[el.getAttribute(attr)]?.[lang];if(text)el.setAttribute(attr,text);}
  d.documentElement.lang=lang;
  const meta=seo.pages[route][lang],canonical=url(route,lang);
- d.title=meta.title;setMeta(d,'description',meta.description);setMeta(d,'robots','index, follow, max-image-preview:large');d.querySelector('link[rel="canonical"]').href=canonical;
- d.head.insertAdjacentHTML('beforeend','<script src="/assets/site-language.js" data-restore-language></script>');
+ d.title=meta.title;setMeta(d,'description',meta.description);setMeta(d,'robots',route==='/clinic-demo'?'noindex, follow':'index, follow, max-image-preview:large');d.querySelector('link[rel="canonical"]').href=canonical;
+ d.head.insertAdjacentHTML('beforeend','<script src="/assets/site-language.js" data-default-english></script>');
  for(const el of d.querySelectorAll('link[hreflang]'))el.remove();
  for(const code of [...seo.languages,'x-default']){const el=d.createElement('link');el.rel='alternate';el.setAttribute('hreflang',code);el.href=url(route,code);d.head.append(el);}
  const locale={ru:'ru_RU',et:'et_EE',en:'en_US'};
@@ -118,7 +118,7 @@ function render(route,lang){
  }
  for(const el of d.querySelectorAll('a[href]')){
    const href=el.getAttribute('href');
-   if(languageCode(el)||(!href.startsWith('/')&&!/^(?:index|terms|warranty)\.html/.test(href)))continue;
+   if(languageCode(el)||(!href.startsWith('/')&&!href.startsWith(seo.origin)&&!/^(?:index|terms|warranty)\.html/.test(href)))continue;
    const target=new URL(href,seo.origin);
    const destination=target.pathname.replace('/index.html','/').replace(/\.html$/,'');
    if(target.origin!==seo.origin||!Object.hasOwn(routes,destination))continue;
@@ -127,7 +127,8 @@ function render(route,lang){
      target.searchParams.delete('lang');
    }else{
      target.pathname=destination;
-     target.searchParams.set('lang',lang);
+     if(lang==='et')target.searchParams.set('lang',lang);
+     else target.searchParams.delete('lang');
    }
    el.href=target.pathname+target.search+target.hash;
  }
@@ -167,10 +168,19 @@ fs.cpSync('assets','dist/assets',{recursive:true});
 // Persistent WordPress demo source lives outside dist and survives every rebuild.
 if(!fs.existsSync('demos/digital-agency/index.html'))throw Error('Digital Agency static source is missing. Restore demos/digital-agency before building.');
 fs.cpSync('demos','dist/demos',{recursive:true});
-const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+Object.keys(routes).flatMap(route=>seo.languages.map(lang=>'  <url>\n    <loc>'+escape(url(route,lang))+'</loc>\n'+[...seo.languages,'x-default'].map(code=>'    <xhtml:link rel="alternate" hreflang="'+code+'" href="'+escape(url(route,code))+'" />').join('\n')+'\n  </url>')).join('\n')+'\n</urlset>\n';
+// Normalize only return links to the main site, leaving demo language routing intact.
+for(const file of fs.readdirSync('dist/demos',{recursive:true})){
+ if(!file.endsWith('.html'))continue;
+ const destination=path.join('dist/demos',file);
+ const source=read(destination);
+ const normalized=source.replace(/href="(\/(?:portfolio|services\/quizzes-calculators)?)\?lang=en"/g,'href="$1"');
+ if(source!==normalized)write(destination,normalized);
+}
+const indexedRoutes=Object.keys(routes).filter(route=>route!=='/clinic-demo');
+const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'+indexedRoutes.flatMap(route=>seo.languages.map(lang=>'  <url>\n    <loc>'+escape(url(route,lang))+'</loc>\n'+[...seo.languages,'x-default'].map(code=>'    <xhtml:link rel="alternate" hreflang="'+code+'" href="'+escape(url(route,code))+'" />').join('\n')+'\n  </url>')).join('\n')+'\n</urlset>\n';
 write('sitemap.xml',sitemap);write('dist/sitemap.xml',sitemap);
 write('seo-home.css','@import "tailwindcss" source(none);\n@source "./index.html";\n@source "./contact-form.html";\n');
 execFileSync(process.execPath,['node_modules/@tailwindcss/cli/dist/index.mjs','-i','seo-home.css','-o','dist/assets/home.css','--minify'],{stdio:'inherit'});
 write('seo-demos.css','@tailwind base;\n@tailwind components;\n@tailwind utilities;\n');
 execFileSync(process.execPath,['node_modules/tailwindcss-v3/lib/cli.js','-i','seo-demos.css','-o','dist/assets/demos.css','--content','./clinic-demo.html,./consultant-demo.html','--minify'],{stdio:'inherit'});
-console.log(`Built ${Object.keys(routes).length*seo.languages.length} indexable RU/ET/EN HTML responses, localized sitemap and static Tailwind CSS.`);
+console.log(`Built ${indexedRoutes.length*seo.languages.length} indexable RU/ET/EN HTML responses, localized sitemap and static Tailwind CSS.`);

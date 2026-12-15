@@ -1,1 +1,61 @@
 .qse-hero-links{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:26px}.qse-hero-pill{--pill-hover:#a78bfa;display:inline-flex;align-items:center;justify-content:center;gap:16px;max-width:100%;min-height:44px;padding:11px 17px;border:1px solid #82798f;border-radius:999px;background:transparent;color:#f5f2fc;font-size:13px;font-weight:400;line-height:1.4;white-space:nowrap;text-decoration:none;box-shadow:none;transition:background-color .24s ease,border-color .24s ease,color .24s ease}.qse-hero-pill-web{--pill-hover:#f3a5cc}.qse-hero-pill-ai{--pill-hover:#6bd2c6}.qse-hero-pill span{font-size:16px;line-height:1}.qse-hero-pill:hover,.qse-hero-pill:focus-visible{background-color:var(--pill-hover);border-color:var(--pill-hover);color:#171126;box-shadow:none;text-decoration:none}.qse-hero-pill:focus-visible{outline:2px solid var(--pill-hover);outline-offset:4px}#ai-solutions{scroll-margin-top:110px}@media(max-width:480px){.qse-hero-links{gap:8px;margin-top:23px}.qse-hero-pill{font-size:12px;padding:10px 14px;gap:12px}}@media(prefers-reduced-motion:reduce){.qse-hero-pill{transition:none}}
+
+/* Home hero and orbital link */
+.qse-intro {
+  position:relative;display:grid;grid-template-columns:100%;width:min(81%,1280px);
+  padding:clamp(38px,4vw,70px) 0;min-height:calc(100svh - 78px);
+  align-content:center;isolation:isolate
+}
+.qse-intro::before{content:"";position:absolute;inset:0 -50vw;z-index:-1;background:radial-gradient(ellipse at 68% 80%,#28185855,transparent 37%),linear-gradient(155deg,#040719,#0a0924)}
+.qse-intro>div:first-child{width:58%;max-width:none;pointer-events:none}
+.qse-intro>div:first-child>*{pointer-events:auto}
+.qse-intro h1{font-size:clamp(48px,5.25vw,84px);line-height:.98;font-weight:600;max-width:90%;text-wrap:balance;margin:0}
+.qse-intro h1 span{white-space:nowrap}
+.qse-intro h1+p{font-size:clamp(15px,1.22vw,19px);line-height:1.55;width:91%;margin-top:1.55em;color:#e3e3ed}
+.qse-intro .qse-hero-links{flex-wrap:nowrap;gap:clamp(6px,.8vw,14px)}
+.qse-intro .qse-hero-pill{gap:.65em;padding-inline:1em;font-size:clamp(11px,1.04vw,14px)}
+.qse-hero-pill :is(img,svg){width:1.45em;height:1.45em;flex:none}
+.qse-hero-pill:hover img{filter:brightness(.2)}
+.intro-contact>a{border-radius:100px}
+.intro-contact>span{display:flex;align-items:center;gap:.65em;color:#cbd1ea}
+.qse-orbit{position:absolute;width:52%;right:-7.7%;top:53%;transform:translateY(-50%);aspect-ratio:760/640;container-type:inline-size}
+.qse-planet{position:absolute;width:59%;aspect-ratio:1;left:2%;top:4%;border:1px solid #c465ff61;border-radius:50%;box-shadow:0 0 7cqw #a73aff30,inset 0 0 7cqw #983fff22;background:radial-gradient(circle,#b024ca80 0%,#22133c66 55%,#16123844 70%)}
+.qse-planet::before,.qse-planet::after{content:"";position:absolute;inset:8.5%;border:1px dashed #c060ff38;border-radius:50%}
+.qse-planet::after{inset:21%;border:1.2cqw solid #12132f;background:linear-gradient(145deg,#43205c,#111631 64%,#182f52);box-shadow:0 0 6cqw #d236ffc9,inset 0 0 3cqw #5b86ff28}
+.qse-planet img{position:absolute;inset:31%;width:38%;height:38%;z-index:1;filter:drop-shadow(0 0 1.4cqw #ffb5959c)}
+.orbit-line{position:absolute;width:100%;height:100%;filter:drop-shadow(0 0 4px #f151ff) drop-shadow(0 0 10px #df54ff)}
+.orbit-line stop:nth-child(2){stop-opacity:.38}
+.qse-orbit i{position:absolute;left:0;top:24%;width:2cqw;aspect-ratio:1;border-radius:50%;color:#acfbff;background:currentColor;box-shadow:0 0 2.6cqw currentColor}
+.qse-orbit i+i{left:66%;top:16%;color:#ffbaff}
+.qse-orbit i+i+i{left:38%;top:81%;color:#fff3b1}
+.apps-satellite{position:absolute;right:8%;bottom:3%;width:44%;aspect-ratio:340/265;color:white;text-decoration:none;container-type:inline-size;border-radius:18%;outline-offset:5px}
+.apps-satellite::before,.apps-satellite::after{content:"";position:absolute;inset:0;pointer-events:none}
+.apps-satellite::before{inset:88% -9% -11%;mask-image:radial-gradient(ellipse,#000 38%,transparent 71%);background:radial-gradient(ellipse at 22% 55%,#fda5ff,#bd32ff88 11%,transparent 42%),radial-gradient(ellipse at 80% 47%,#f684ff,#a744ff66 14%,transparent 39%);filter:blur(1.7cqw);transform:rotate(-4deg)}
+.apps-satellite::after{background:url(/assets/apps-glass.svg) center/contain no-repeat;filter:drop-shadow(-3px 1px 5px #ce4fff88) drop-shadow(0 7px 15px #8e2af349)}
+.apps-satellite:hover::after,.apps-satellite:focus-visible::after{filter:drop-shadow(0 0 10px #ce4fffb0) brightness(1.12)}
+.apps-face{position:absolute;inset:13% 8% 12% 15%;transform:rotate(-5deg) skewX(-6deg);z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3cqw}
+.apps-face>svg:first-child{width:15cqw;filter:drop-shadow(0 0 2cqw #ec74ff)}
+.apps-face strong{font:700 10.6cqw/1.1 system-ui;letter-spacing:-.04em}
+.apps-caption{width:76%;font:500 5.25cqw/1.27 system-ui}
+.apps-arrow{position:absolute;right:0;bottom:7%;width:14cqw;aspect-ratio:1;border-radius:50%;background:linear-gradient(130deg,#d395ff,#d565ff);color:#110a23}
+@media(max-width:1000px){
+  .qse-intro{width:min(86%,510px);gap:0;min-height:0;padding:16px 0 34px}
+  .qse-intro>div:first-child{display:contents}
+  .qse-intro>div:first-child>p:first-child{justify-self:start;margin:0 0 13px;font-size:clamp(8px,2.38vw,11px);padding:5px 8px;letter-spacing:.1em}
+  .qse-intro h1{font-size:clamp(27px,8.35vw,48px);max-width:100%;line-height:1.03;text-wrap:wrap}
+  html[lang="ru"] .qse-intro h1 span{display:block}
+  .qse-intro h1+p{font-size:clamp(13px,3.55vw,17px);margin-top:12px;width:100%;line-height:1.36}
+  .qse-intro .qse-hero-links{display:grid;gap:5px;margin-top:13px;width:max(72%,218px);max-width:100%}
+  .qse-intro .qse-hero-pill{min-height:34px;padding:5px 1.1em;font-size:clamp(12px,3.25vw,15px);justify-content:flex-start}
+  .qse-hero-pill span{margin-left:auto}
+  .qse-orbit{position:relative;inset:auto;transform:none;width:100%;aspect-ratio:600/424;margin:9px auto 16px}
+  .qse-planet{top:0;left:3%;width:56%}
+  .apps-satellite{right:0;width:52%;bottom:2%}
+  .orbit-line{width:109%;left:-6%;top:-6%;transform:scale(1.31,1.1);filter:brightness(1.5) drop-shadow(0 0 6px #f151ff) drop-shadow(0 0 14px #df54ff)}
+  .qse-orbit i{top:22%;width:2.5cqw}
+  .qse-orbit i+i{top:15%}
+  .qse-orbit i+i+i{top:76%;left:33%}
+  .intro-contact{order:5;align-items:center;flex-direction:column;margin:0;gap:12px}
+  .intro-contact>a{width:100%;padding-block:12px;font-size:16px}
+  .intro-contact>span{font-size:13px}
+}

@@ -15,8 +15,8 @@
   const requested = currentUrl.searchParams.get('lang');
   const isRussianPath = /^\/ru(?:\/|$)/.test(currentUrl.pathname);
   window.qseLanguage = {
-    initial: isRussianPath ? 'ru' : languages.has(requested) ? requested : preferred(),
-    path: (route, language) => language === 'ru' ? '/ru' + route : route + '?lang=' + language
+    initial: isRussianPath ? 'ru' : languages.has(requested) ? requested : document.currentScript.hasAttribute('data-default-english') ? defaultLanguage : preferred(),
+    path: (route, language) => language === 'ru' ? '/ru' + route : language === 'et' ? route + '?lang=et' : route
   };
 
   document.addEventListener('click', event => {
@@ -27,9 +27,5 @@
     try { localStorage.setItem(storageKey, language); } catch { /* The browser may disable storage. */ }
   });
 
-  if (document.currentScript.hasAttribute('data-restore-language') && !isRussianPath && !currentUrl.searchParams.has('lang') && window.qseLanguage.initial !== defaultLanguage) {
-    if (window.qseLanguage.initial === 'ru') currentUrl.pathname = '/ru' + currentUrl.pathname;
-    else currentUrl.searchParams.set('lang', window.qseLanguage.initial);
-    location.replace(currentUrl.href);
-  }
+
 })();

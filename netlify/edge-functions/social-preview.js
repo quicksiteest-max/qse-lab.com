@@ -14,7 +14,7 @@ export default async (request, context) => {
   if (bareRoute === '/warranty') {
     const lang = url.searchParams.get('lang');
     url.pathname = (lang === 'ru' || (russianPath && !['et','en'].includes(lang))) ? '/ru/terms' : '/terms';
-    if (!['et','en'].includes(lang)) url.searchParams.delete('lang');
+    if (lang !== 'et') url.searchParams.delete('lang');
     url.hash = 'section-5';
     return Response.redirect(url, 301);
   }
@@ -24,9 +24,9 @@ export default async (request, context) => {
   const recognized = Object.hasOwn(pages[route], requested);
   const language = recognized ? requested : russianPath ? 'ru' : 'en';
   const pathname = language === 'ru' ? '/ru' + route : route;
-  if (url.pathname !== pathname || requested !== null && (!recognized || language === 'ru')) {
+  if (url.pathname !== pathname || requested !== null && (language !== 'et')) {
     url.pathname = pathname;
-    if (!recognized || language === 'ru') url.searchParams.delete('lang');
+    if (language !== 'et') url.searchParams.delete('lang');
     return Response.redirect(url, 301);
   }
   return new Response(request.method === 'HEAD' ? null : pages[route][language], {

@@ -1,316 +1,295 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://qse-lab.com/?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/?lang=en" />
+    <loc>https://qse-lab.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/" />
   </url>
   <url>
     <loc>https://qse-lab.com/?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/" />
   </url>
   <url>
-    <loc>https://qse-lab.com/beauty?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/beauty?lang=en" />
+    <loc>https://qse-lab.com/beauty</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/beauty" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/beauty?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/beauty" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/beauty" />
   </url>
   <url>
     <loc>https://qse-lab.com/beauty?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/beauty?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/beauty" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/beauty?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/beauty" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/beauty" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/beauty</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/beauty?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/beauty" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/beauty?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/beauty" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/beauty" />
   </url>
   <url>
-    <loc>https://qse-lab.com/clinic-demo?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/clinic-demo?lang=en" />
-    <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/clinic-demo?lang=et" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/clinic-demo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/clinic-demo" />
-  </url>
-  <url>
-    <loc>https://qse-lab.com/clinic-demo?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/clinic-demo?lang=en" />
-    <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/clinic-demo?lang=et" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/clinic-demo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/clinic-demo" />
-  </url>
-  <url>
-    <loc>https://qse-lab.com/ru/clinic-demo</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/clinic-demo?lang=en" />
-    <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/clinic-demo?lang=et" />
-    <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/clinic-demo" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/clinic-demo" />
-  </url>
-  <url>
-    <loc>https://qse-lab.com/consultant-demo?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/consultant-demo?lang=en" />
+    <loc>https://qse-lab.com/consultant-demo</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/consultant-demo" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/consultant-demo?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/consultant-demo" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/consultant-demo" />
   </url>
   <url>
     <loc>https://qse-lab.com/consultant-demo?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/consultant-demo?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/consultant-demo" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/consultant-demo?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/consultant-demo" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/consultant-demo" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/consultant-demo</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/consultant-demo?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/consultant-demo" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/consultant-demo?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/consultant-demo" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/consultant-demo" />
   </url>
   <url>
-    <loc>https://qse-lab.com/legal?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/legal?lang=en" />
+    <loc>https://qse-lab.com/legal</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/legal" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/legal?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/legal" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/legal" />
   </url>
   <url>
     <loc>https://qse-lab.com/legal?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/legal?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/legal" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/legal?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/legal" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/legal" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/legal</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/legal?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/legal" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/legal?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/legal" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/legal" />
   </url>
   <url>
-    <loc>https://qse-lab.com/terms?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/terms?lang=en" />
+    <loc>https://qse-lab.com/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/terms" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/terms?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/terms" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/terms" />
   </url>
   <url>
     <loc>https://qse-lab.com/terms?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/terms?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/terms" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/terms?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/terms" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/terms" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/terms</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/terms?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/terms" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/terms?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/terms" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/terms" />
   </url>
   <url>
-    <loc>https://qse-lab.com/payment?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/payment?lang=en" />
+    <loc>https://qse-lab.com/payment</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/payment" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/payment?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/payment" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/payment" />
   </url>
   <url>
     <loc>https://qse-lab.com/payment?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/payment?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/payment" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/payment?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/payment" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/payment" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/payment</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/payment?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/payment" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/payment?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/payment" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/payment" />
   </url>
   <url>
-    <loc>https://qse-lab.com/privacy?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/privacy?lang=en" />
+    <loc>https://qse-lab.com/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/privacy" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/privacy?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/privacy" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/privacy" />
   </url>
   <url>
     <loc>https://qse-lab.com/privacy?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/privacy?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/privacy" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/privacy?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/privacy" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/privacy" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/privacy</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/privacy?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/privacy" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/privacy?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/privacy" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/privacy" />
   </url>
   <url>
-    <loc>https://qse-lab.com/services?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services?lang=en" />
+    <loc>https://qse-lab.com/services</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/services?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/services" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/services" />
   </url>
   <url>
     <loc>https://qse-lab.com/services?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/services?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/services" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/services" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/services</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/services?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/services" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/services" />
   </url>
   <url>
-    <loc>https://qse-lab.com/portfolio?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/portfolio?lang=en" />
+    <loc>https://qse-lab.com/portfolio</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/portfolio" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/portfolio?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/portfolio" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/portfolio" />
   </url>
   <url>
     <loc>https://qse-lab.com/portfolio?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/portfolio?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/portfolio" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/portfolio?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/portfolio" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/portfolio" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/portfolio</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/portfolio?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/portfolio" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/portfolio?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/portfolio" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/portfolio" />
   </url>
   <url>
-    <loc>https://qse-lab.com/contact?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/contact?lang=en" />
+    <loc>https://qse-lab.com/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/contact" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/contact?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/contact" />
   </url>
   <url>
     <loc>https://qse-lab.com/contact?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/contact?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/contact" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/contact?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/contact" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/contact</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/contact?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/contact" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/contact?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/contact" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/contact" />
   </url>
   <url>
-    <loc>https://qse-lab.com/services/wordpress-development?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/wordpress-development?lang=en" />
+    <loc>https://qse-lab.com/services/wordpress-development</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/wordpress-development" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/services/wordpress-development?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/services/wordpress-development" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/services/wordpress-development" />
   </url>
   <url>
     <loc>https://qse-lab.com/services/wordpress-development?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/wordpress-development?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/wordpress-development" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/services/wordpress-development?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/services/wordpress-development" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/services/wordpress-development" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/services/wordpress-development</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/wordpress-development?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/wordpress-development" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/services/wordpress-development?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/services/wordpress-development" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/services/wordpress-development" />
   </url>
   <url>
-    <loc>https://qse-lab.com/services/custom-crm-ai?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/custom-crm-ai?lang=en" />
+    <loc>https://qse-lab.com/services/custom-crm-ai</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/custom-crm-ai" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/services/custom-crm-ai?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/services/custom-crm-ai" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/services/custom-crm-ai" />
   </url>
   <url>
     <loc>https://qse-lab.com/services/custom-crm-ai?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/custom-crm-ai?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/custom-crm-ai" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/services/custom-crm-ai?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/services/custom-crm-ai" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/services/custom-crm-ai" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/services/custom-crm-ai</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/custom-crm-ai?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/custom-crm-ai" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/services/custom-crm-ai?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/services/custom-crm-ai" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/services/custom-crm-ai" />
   </url>
   <url>
-    <loc>https://qse-lab.com/services/quizzes-calculators?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/quizzes-calculators?lang=en" />
+    <loc>https://qse-lab.com/services/quizzes-calculators</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/quizzes-calculators" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/services/quizzes-calculators?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/services/quizzes-calculators" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/services/quizzes-calculators" />
   </url>
   <url>
     <loc>https://qse-lab.com/services/quizzes-calculators?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/quizzes-calculators?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/quizzes-calculators" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/services/quizzes-calculators?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/services/quizzes-calculators" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/services/quizzes-calculators" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/services/quizzes-calculators</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/quizzes-calculators?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/services/quizzes-calculators" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/services/quizzes-calculators?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/services/quizzes-calculators" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/services/quizzes-calculators" />
   </url>
   <url>
-    <loc>https://qse-lab.com/business-start/?lang=en</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/business-start/?lang=en" />
+    <loc>https://qse-lab.com/business-start/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/business-start/" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/business-start/?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/business-start/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/business-start/" />
   </url>
   <url>
     <loc>https://qse-lab.com/business-start/?lang=et</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/business-start/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/business-start/" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/business-start/?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/business-start/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/business-start/" />
   </url>
   <url>
     <loc>https://qse-lab.com/ru/business-start/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/business-start/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://qse-lab.com/business-start/" />
     <xhtml:link rel="alternate" hreflang="et" href="https://qse-lab.com/business-start/?lang=et" />
     <xhtml:link rel="alternate" hreflang="ru" href="https://qse-lab.com/ru/business-start/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://qse-lab.com/business-start/" />

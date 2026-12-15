@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 265">
+ <defs>
+  <linearGradient id="glass" x2=".8" y2="1">
+   <stop stop-color="#ae5ee7"/><stop offset=".23" stop-color="#45216c"/><stop offset=".5" stop-color="#201441"/><stop offset=".75" stop-color="#100e33"/><stop offset="1" stop-color="#642687"/>
+  </linearGradient>
+  <linearGradient id="edge">
+   <stop stop-color="#ffecff"/><stop offset=".08" stop-color="#ef8aff"/><stop offset=".24" stop-color="#401674"/><stop offset=".5" stop-color="#1b1042"/><stop offset=".78" stop-color="#4f1b91"/><stop offset=".94" stop-color="#ad44ed"/><stop offset="1" stop-color="#ffe2ff"/>
+  </linearGradient>
+  <linearGradient id="rim" x2=".87" y2=".38">
+   <stop stop-color="white"/><stop offset=".25" stop-color="#f8a8ff"/><stop offset=".55" stop-color="#fff"/><stop offset=".85" stop-color="#b391ff"/><stop offset="1" stop-color="#fcafff"/>
+  </linearGradient>
+  <filter id="blur" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="7"/></filter>
+  <path id="face" d="M17 61Q20 28 54 24L279 3Q314 0 320 35L337 177Q340 214 303 222L45 246Q5 249 4 208Z"/>
+  <clipPath id="inside"><use href="#face"/></clipPath>
+ </defs>
+ <path d="M5 204Q5 264 51 262L301 241Q337 238 337 184L300 202 43 219Z" fill="url(#edge)" stroke="#fdd6ff" stroke-width="1.6"/>
+ <path d="M12 235Q26 265 71 258M240 245L302 239Q324 236 331 218" stroke="#f990ff" stroke-width="7" filter="url(#blur)" fill="none"/>
+ <use href="#face" fill="url(#glass)" fill-opacity=".97"/>
+ <g clip-path="url(#inside)" filter="url(#blur)" fill="none">
+  <use href="#face" stroke="#d367ff" stroke-width="11" opacity=".8"/>
+  <path d="M14 109Q10 25 57 25L135 16M5 178Q-2 256 64 246L110 240" stroke="#ffb5ff" stroke-width="12"/>
+ </g>
+ <use href="#face" fill="none" stroke="url(#rim)" stroke-width="1.9"/>
+ <path d="M16 63Q18 27 55 24L100 20M4 203Q3 251 49 246L99 241" fill="none" stroke="white" stroke-width="2.6"/>
+</svg>

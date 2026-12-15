@@ -5,7 +5,7 @@ import pages from './netlify/edge-functions/generated/pages.js';
 import edge from './netlify/edge-functions/social-preview.js';
 import { businessStartCopy } from './business-start-copy.mjs';
 const origin='https://qse-lab.com',langs=['en','et','ru'];
-const localeUrl=(route,lang)=>lang==='ru'?'/ru'+route:lang==='x-default'?route:route+'?lang='+lang;
+const localeUrl=(route,lang)=>lang==='ru'?'/ru'+route:lang!=='et'?route:route+'?lang='+lang;
 const titles=new Set(),descriptions=new Set(),headings=new Set();
 for(const [route,versions] of Object.entries(pages))for(const lang of langs){
  const canonical=origin+localeUrl(route,lang);
@@ -18,7 +18,7 @@ for(const [route,versions] of Object.entries(pages))for(const lang of langs){
  const description=d.querySelector('meta[name="description"]').content;
  assert.ok(description&&!descriptions.has(description),`unique description ${canonical}`);descriptions.add(description);
  assert.equal(d.querySelector('link[rel="canonical"]').href,canonical);
- assert.ok(!d.querySelector('meta[name="robots"]').content.includes('noindex'));
+ assert.equal(d.querySelector('meta[name="robots"]').content.includes('noindex'),route==='/clinic-demo');
  for(const code of [...langs,'x-default'])assert.equal(d.querySelector(`link[hreflang="${code}"]`).href,origin+localeUrl(route,code));
  const localeLinks=[...d.querySelectorAll('a[data-language], a[data-lang]')];
  assert.deepEqual(localeLinks.map(link=>link.dataset.language??link.dataset.lang),langs);
@@ -97,21 +97,22 @@ for(const route of Object.keys(pages)){
  assert.equal(fallback.headers.get('content-language'),'en');
  assert.equal(parseHTML(await fallback.text()).document.querySelector('link[rel="canonical"]').href,origin+localeUrl(route,'en'));
  const htmlAlias=(route==='/'||route.endsWith('/'))?route+'index.html':route+'.html';
- for(const [alias,destination] of [[htmlAlias,route],[route+'?lang=ru',localeUrl(route,'ru')],['/ru'+htmlAlias,localeUrl(route,'ru')],[route+'?lang=unsupported',route]]){
+ for(const [alias,destination] of [[route+'?lang=en',route],[route+'?lang=en&project=test',route+'?project=test'],[htmlAlias,route],[route+'?lang=ru',localeUrl(route,'ru')],['/ru'+htmlAlias,localeUrl(route,'ru')],[route+'?lang=unsupported',route]]){
    const res=await edge(new Request(origin+alias),{next:()=>null});
    assert.equal(res.status,301,alias);assert.equal(res.headers.get('location'),origin+destination);
  }
 }
 let forwarded=false;await edge(new Request(origin+'/thank-you',{method:'POST',body:'form-name=project-request'}),{next:()=>{forwarded=true;return new Response('form');}});assert.ok(forwarded,'Netlify form POST forwarded');
 const sitemap=parseHTML(fs.readFileSync('sitemap.xml','utf8').replaceAll(' />','></xhtml:link>')).document;
-const versions=Object.keys(pages).length*langs.length;
+const indexed=Object.keys(pages).filter(route=>route!=='/clinic-demo');
+const versions=indexed.length*langs.length;
 assert.equal(sitemap.querySelectorAll('url > loc').length,versions);
 assert.equal(sitemap.querySelectorAll('url > xhtml\\:link').length,versions*(langs.length+1));
 const sitemapUrls=[...sitemap.querySelectorAll('url > loc')].map(entry=>entry.textContent);
-for(const route of Object.keys(pages))for(const lang of langs)assert.ok(sitemapUrls.includes(origin+localeUrl(route,lang)));
+for(const route of indexed)for(const lang of langs)assert.ok(sitemapUrls.includes(origin+localeUrl(route,lang)));
 assert.ok(!fs.readFileSync('robots.txt','utf8').includes('Disallow: /thank-you'));
 const thanks=parseHTML(fs.readFileSync('dist/thank-you.html','utf8')).document;
 assert.ok(thanks.querySelector('meta[name="robots"]').content.includes('noindex'));
 assert.ok(thanks.querySelector('.qse-site-header'));
 assert.equal(thanks.querySelectorAll('template[data-site-header-language]').length,2);
-console.log(`SEO checks passed: ${versions} HTML responses, unique metadata, one H1, self-canonical, reciprocal hreflang, schema, links, assets, redirects, HEAD, form POST and sitemap.`);
+console.log(`SEO checks passed: ${versions} indexable HTML responses, unique metadata, one H1, self-canonical, reciprocal hreflang, schema, links, assets, redirects, HEAD, form POST and sitemap.`);
